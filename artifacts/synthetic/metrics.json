@@ -1,0 +1,1011 @@
+{
+ "model_table": [
+  {
+   "model": "same_weekday_last_week",
+   "kind": "baseline",
+   "cv_wape": 0.354246382653563,
+   "cv_mae": 9.100074404761905,
+   "cv_bias": 0.002524699573910155,
+   "cv_qloss": 0.12465138145969297,
+   "error_scale": "sqrt",
+   "test_wape": 0.34982792677215063,
+   "test_mae": 8.521329365079366,
+   "test_bias": -0.0058443806381982205,
+   "test_n": 2016,
+   "test_coverage": 0.8328373015873016,
+   "test_qloss": 0.12202064323837682,
+   "test_interval_width": 27.02297511995525
+  },
+  {
+   "model": "weekday_mean_4w",
+   "kind": "baseline",
+   "cv_wape": 0.27843836787908466,
+   "cv_mae": 7.151506696428571,
+   "cv_bias": 0.0008165044959473327,
+   "cv_qloss": 0.09740571283954104,
+   "error_scale": "sqrt",
+   "test_wape": 0.2804895432423076,
+   "test_mae": 6.83234126984127,
+   "test_bias": 0.00400146618608345,
+   "test_n": 2016,
+   "test_coverage": 0.8283730158730159,
+   "test_qloss": 0.09717399588910702,
+   "test_interval_width": 20.998584657298636
+  },
+  {
+   "model": "ewma_14",
+   "kind": "baseline",
+   "cv_wape": 0.2753528812250088,
+   "cv_mae": 7.073503260193058,
+   "cv_bias": -0.0027688537896672126,
+   "cv_qloss": 0.09648388773867395,
+   "error_scale": "sqrt",
+   "test_wape": 0.27757668360783044,
+   "test_mae": 6.761387996988953,
+   "test_bias": 0.008102210954531699,
+   "test_n": 2016,
+   "test_coverage": 0.8308531746031746,
+   "test_qloss": 0.09562739913691005,
+   "test_interval_width": 20.065402001872034
+  },
+  {
+   "model": "ridge",
+   "kind": "learned",
+   "cv_wape": 0.244421878517939,
+   "cv_mae": 6.27860906093607,
+   "cv_bias": -0.05536357669367437,
+   "cv_qloss": 0.08411337762266459,
+   "error_scale": "sqrt",
+   "test_wape": 0.24478813186861706,
+   "test_mae": 5.962703765710406,
+   "test_bias": -0.08361323216035041,
+   "test_n": 2016,
+   "test_coverage": 0.8229166666666666,
+   "test_qloss": 0.08340317730867573,
+   "test_interval_width": 17.688738299251508
+  },
+  {
+   "model": "poisson_glm",
+   "kind": "learned",
+   "cv_wape": 0.24294130123549304,
+   "cv_mae": 6.24082441915319,
+   "cv_bias": -0.005776198902162558,
+   "cv_qloss": 0.0832551243609946,
+   "error_scale": "sqrt",
+   "test_wape": 0.24076059034530498,
+   "test_mae": 5.864598368098656,
+   "test_bias": -0.007207855730493596,
+   "test_n": 2016,
+   "test_coverage": 0.8258928571428571,
+   "test_qloss": 0.08319484054258684,
+   "test_interval_width": 17.726784152246598
+  },
+  {
+   "model": "hist_gbm",
+   "kind": "learned",
+   "cv_wape": 0.2374299280788145,
+   "cv_mae": 6.0995188523668045,
+   "cv_bias": -0.008434839312217553,
+   "cv_qloss": 0.08153903672131584,
+   "error_scale": "sqrt",
+   "test_wape": 0.23500672670603498,
+   "test_mae": 5.724442127159355,
+   "test_bias": -0.009663415589883855,
+   "test_n": 2016,
+   "test_coverage": 0.8253968253968254,
+   "test_qloss": 0.0816600828347225,
+   "test_interval_width": 17.493147102541275
+  },
+  {
+   "model": "lightgbm",
+   "kind": "learned",
+   "cv_wape": 0.23700238571054924,
+   "cv_mae": 6.088522391520411,
+   "cv_bias": -0.0070474065842588435,
+   "cv_qloss": 0.08133848533955769,
+   "error_scale": "sqrt",
+   "test_wape": 0.2364651852798257,
+   "test_mae": 5.759968181317659,
+   "test_bias": -0.009593015013376349,
+   "test_n": 2016,
+   "test_coverage": 0.8214285714285714,
+   "test_qloss": 0.08242706265536633,
+   "test_interval_width": 17.352021662113632
+  }
+ ],
+ "selected_blocks": [
+  {
+   "block": "test_1",
+   "start": "2025-10-09",
+   "end": "2025-11-05",
+   "wape": 0.2529384698757808,
+   "mae": 6.300877954941324,
+   "bias": 0.002177803841690148,
+   "n": 672,
+   "baseline_wape": 0.3007616487455197,
+   "coverage": 0.7842261904761905
+  },
+  {
+   "block": "test_2",
+   "start": "2025-11-06",
+   "end": "2025-12-03",
+   "wape": 0.237295889454004,
+   "mae": 5.725116451960963,
+   "bias": 0.00030182991551068906,
+   "n": 672,
+   "baseline_wape": 0.2918953925861963,
+   "coverage": 0.8407738095238095
+  },
+  {
+   "block": "test_3",
+   "start": "2025-12-04",
+   "end": "2025-12-31",
+   "wape": 0.21856058017197372,
+   "mae": 5.253910137050689,
+   "bias": -0.03172181459650491,
+   "n": 672,
+   "baseline_wape": 0.2480345425281664,
+   "coverage": 0.8392857142857143
+  }
+ ],
+ "segments": {
+  "location": [
+   {
+    "segment": "location",
+    "value": "S01_Downtown",
+    "wape": 0.23013347847752091,
+    "mae": 8.109465432065022,
+    "bias": -0.012416213050343933,
+    "n": 504,
+    "mean_units": 35.23809523809524,
+    "baseline_wape": 0.27184684684684685,
+    "coverage": 0.7579365079365079
+   },
+   {
+    "segment": "location",
+    "value": "S02_Suburb",
+    "wape": 0.23315924951690353,
+    "mae": 6.25458939180265,
+    "bias": -0.015994064556194662,
+    "n": 504,
+    "mean_units": 26.825396825396826,
+    "baseline_wape": 0.27904955621301775,
+    "coverage": 0.8015873015873016
+   },
+   {
+    "segment": "location",
+    "value": "S03_Station",
+    "wape": 0.23614300854137082,
+    "mae": 4.926674077008957,
+    "bias": -0.0009257197787712739,
+    "n": 504,
+    "mean_units": 20.863095238095237,
+    "baseline_wape": 0.2834284355682358,
+    "coverage": 0.8511904761904762
+   },
+   {
+    "segment": "location",
+    "value": "S04_Outlet",
+    "wape": 0.25842019796151244,
+    "mae": 3.749143824394006,
+    "bias": -0.003364134055556945,
+    "n": 504,
+    "mean_units": 14.507936507936508,
+    "baseline_wape": 0.29991794310722103,
+    "coverage": 0.875
+   }
+  ],
+  "item": [
+   {
+    "segment": "item",
+    "value": "batteries_aa",
+    "wape": 0.60117850132656,
+    "mae": 1.9037319208674401,
+    "bias": -0.03416983902264246,
+    "n": 336,
+    "mean_units": 3.1666666666666665,
+    "baseline_wape": 0.700187969924812,
+    "coverage": 0.9166666666666666
+   },
+   {
+    "segment": "item",
+    "value": "bread_loaf",
+    "wape": 0.20425359938988946,
+    "mae": 9.58168224280785,
+    "bias": -0.0284968825185235,
+    "n": 336,
+    "mean_units": 46.910714285714285,
+    "baseline_wape": 0.23144271031594976,
+    "coverage": 0.7470238095238095
+   },
+   {
+    "segment": "item",
+    "value": "coffee_250g",
+    "wape": 0.2931252117897186,
+    "mae": 6.819523156429257,
+    "bias": -0.04305945785464134,
+    "n": 336,
+    "mean_units": 23.264880952380953,
+    "baseline_wape": 0.34626455161826786,
+    "coverage": 0.7559523809523809
+   },
+   {
+    "segment": "item",
+    "value": "ice_cream_tub",
+    "wape": 0.38305527116885385,
+    "mae": 4.268330164452943,
+    "bias": 0.10943807983988019,
+    "n": 336,
+    "mean_units": 11.142857142857142,
+    "baseline_wape": 0.48951655982905984,
+    "coverage": 0.8125
+   },
+   {
+    "segment": "item",
+    "value": "milk_1l",
+    "wape": 0.17356513867897075,
+    "mae": 10.301297605762008,
+    "bias": -0.011489933302149325,
+    "n": 336,
+    "mean_units": 59.351190476190474,
+    "baseline_wape": 0.20638601945642363,
+    "coverage": 0.75
+   },
+   {
+    "segment": "item",
+    "value": "sunscreen",
+    "wape": 0.7278174591118882,
+    "mae": 1.6852439975864555,
+    "bias": 0.2190645806630697,
+    "n": 336,
+    "mean_units": 2.3154761904761907,
+    "baseline_wape": 0.9328406169665809,
+    "coverage": 0.9464285714285714
+   }
+  ],
+  "promo_flag": [
+   {
+    "segment": "promo_flag",
+    "value": "no promo",
+    "wape": 0.23934620473000776,
+    "mae": 5.631324789206574,
+    "bias": -0.003963266850810988,
+    "n": 1807,
+    "mean_units": 23.527946873270615,
+    "baseline_wape": 0.27476184875926146,
+    "coverage": 0.8267847260653016
+   },
+   {
+    "segment": "promo_flag",
+    "value": "promo",
+    "wape": 0.21788409578885332,
+    "mae": 6.872210332249383,
+    "bias": -0.04590198696899926,
+    "n": 209,
+    "mean_units": 31.54066985645933,
+    "baseline_wape": 0.31743021844660196,
+    "coverage": 0.7751196172248804
+   }
+  ],
+  "weekday": [
+   {
+    "segment": "weekday",
+    "value": "Friday",
+    "wape": 0.24759490476269705,
+    "mae": 6.407377865265213,
+    "bias": 0.02813300587757311,
+    "n": 288,
+    "mean_units": 25.87847222222222,
+    "baseline_wape": 0.31071380652086406,
+    "coverage": 0.8090277777777778
+   },
+   {
+    "segment": "weekday",
+    "value": "Monday",
+    "wape": 0.22481187839618402,
+    "mae": 4.828771804718036,
+    "bias": -0.009258158126191534,
+    "n": 288,
+    "mean_units": 21.479166666666668,
+    "baseline_wape": 0.2758648561267378,
+    "coverage": 0.8715277777777778
+   },
+   {
+    "segment": "weekday",
+    "value": "Saturday",
+    "wape": 0.23287761643491178,
+    "mae": 6.486611941114106,
+    "bias": -0.009398228057382113,
+    "n": 288,
+    "mean_units": 27.854166666666668,
+    "baseline_wape": 0.2636811269010222,
+    "coverage": 0.8055555555555556
+   },
+   {
+    "segment": "weekday",
+    "value": "Sunday",
+    "wape": 0.21720831592565468,
+    "mae": 6.254543624900883,
+    "bias": -0.03131902512049381,
+    "n": 288,
+    "mean_units": 28.79513888888889,
+    "baseline_wape": 0.2631436150970698,
+    "coverage": 0.8194444444444444
+   },
+   {
+    "segment": "weekday",
+    "value": "Thursday",
+    "wape": 0.2377231221047613,
+    "mae": 5.461853815858352,
+    "bias": 0.0005358726004912773,
+    "n": 288,
+    "mean_units": 22.975694444444443,
+    "baseline_wape": 0.2919752153543902,
+    "coverage": 0.8055555555555556
+   },
+   {
+    "segment": "weekday",
+    "value": "Tuesday",
+    "wape": 0.24195833623450475,
+    "mae": 5.207145027713405,
+    "bias": -0.021249323572952217,
+    "n": 288,
+    "mean_units": 21.520833333333332,
+    "baseline_wape": 0.2692804130364634,
+    "coverage": 0.8715277777777778
+   },
+   {
+    "segment": "weekday",
+    "value": "Wednesday",
+    "wape": 0.2578037675323827,
+    "mae": 5.673473189653617,
+    "bias": -0.02527766102722034,
+    "n": 288,
+    "mean_units": 22.006944444444443,
+    "baseline_wape": 0.2924029662354055,
+    "coverage": 0.7673611111111112
+   }
+  ],
+  "tier": [
+   {
+    "segment": "tier",
+    "value": "high",
+    "wape": 0.19214193074123795,
+    "mae": 10.310187322318898,
+    "bias": -0.02051654355332809,
+    "n": 672,
+    "mean_units": 53.65922619047619,
+    "baseline_wape": 0.2240841398818603,
+    "coverage": 0.7366071428571429
+   },
+   {
+    "segment": "tier",
+    "value": "low",
+    "wape": 0.6546666170469647,
+    "mae": 1.794487959226948,
+    "bias": 0.07278802119206117,
+    "n": 672,
+    "mean_units": 2.7410714285714284,
+    "baseline_wape": 0.7984527687296417,
+    "coverage": 0.9315476190476191
+   },
+   {
+    "segment": "tier",
+    "value": "mid",
+    "wape": 0.31034749815612994,
+    "mae": 5.1752292624071305,
+    "bias": 0.012015556013904033,
+    "n": 672,
+    "mean_units": 16.675595238095237,
+    "baseline_wape": 0.3768516865964662,
+    "coverage": 0.7961309523809523
+   }
+  ]
+ },
+ "cost_simulation": [
+  {
+   "total_cost": 17179.0,
+   "shortage_units": 8733.0,
+   "overstock_units": 8446.0,
+   "fill_rate": 0.8221638462948255,
+   "stockout_day_rate": 0.4573412698412698,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "same_weekday_last_week",
+   "cost_vs_policy_baseline_pct": 25.320980449372634
+  },
+  {
+   "total_cost": 13708.0,
+   "shortage_units": 7478.0,
+   "overstock_units": 6230.0,
+   "fill_rate": 0.8477202842771906,
+   "stockout_day_rate": 0.40476190476190477,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "weekday_mean_4w",
+   "cost_vs_policy_baseline_pct": 0.0
+  },
+  {
+   "total_cost": 13504.0,
+   "shortage_units": 7605.0,
+   "overstock_units": 5899.0,
+   "fill_rate": 0.8451340949355489,
+   "stockout_day_rate": 0.3869047619047619,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "ewma_14",
+   "cost_vs_policy_baseline_pct": -1.4881820834549142
+  },
+  {
+   "total_cost": 11936.0,
+   "shortage_units": 6907.0,
+   "overstock_units": 5029.0,
+   "fill_rate": 0.8593479544667766,
+   "stockout_day_rate": 0.4087301587301587,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "ridge",
+   "cost_vs_policy_baseline_pct": -12.926758097461333
+  },
+  {
+   "total_cost": 11887.0,
+   "shortage_units": 6619.0,
+   "overstock_units": 5268.0,
+   "fill_rate": 0.8652126988005784,
+   "stockout_day_rate": 0.39384920634920634,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "poisson_glm",
+   "cost_vs_policy_baseline_pct": -13.284213597899042
+  },
+  {
+   "total_cost": 11550.0,
+   "shortage_units": 6418.0,
+   "overstock_units": 5132.0,
+   "fill_rate": 0.8693058016168774,
+   "stockout_day_rate": 0.4052579365079365,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "hist_gbm",
+   "cost_vs_policy_baseline_pct": -15.742632039684857
+  },
+  {
+   "total_cost": 11646.0,
+   "shortage_units": 6430.0,
+   "overstock_units": 5216.0,
+   "fill_rate": 0.8690614372696357,
+   "stockout_day_rate": 0.4072420634920635,
+   "n": 2016,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "lightgbm",
+   "cost_vs_policy_baseline_pct": -15.04231105923548
+  },
+  {
+   "total_cost": 29846.0,
+   "shortage_units": 3436.0,
+   "overstock_units": 19538.0,
+   "fill_rate": 0.9300303419064492,
+   "stockout_day_rate": 0.18898809523809523,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "same_weekday_last_week",
+   "cost_vs_policy_baseline_pct": 24.21858742248304
+  },
+  {
+   "total_cost": 24027.0,
+   "shortage_units": 3533.0,
+   "overstock_units": 13428.0,
+   "fill_rate": 0.9280550634329118,
+   "stockout_day_rate": 0.20188492063492064,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "weekday_mean_4w",
+   "cost_vs_policy_baseline_pct": 0.0
+  },
+  {
+   "total_cost": 23956.0,
+   "shortage_units": 3515.0,
+   "overstock_units": 13411.0,
+   "fill_rate": 0.9284216099537744,
+   "stockout_day_rate": 0.1939484126984127,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "ewma_14",
+   "cost_vs_policy_baseline_pct": -0.2955008948266502
+  },
+  {
+   "total_cost": 20678.0,
+   "shortage_units": 3048.0,
+   "overstock_units": 11534.0,
+   "fill_rate": 0.9379314558005987,
+   "stockout_day_rate": 0.19791666666666666,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "ridge",
+   "cost_vs_policy_baseline_pct": -13.938485870062845
+  },
+  {
+   "total_cost": 20618.0,
+   "shortage_units": 2931.0,
+   "overstock_units": 11825.0,
+   "fill_rate": 0.9403140081862056,
+   "stockout_day_rate": 0.1909722222222222,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "poisson_glm",
+   "cost_vs_policy_baseline_pct": -14.188204936113536
+  },
+  {
+   "total_cost": 20191.0,
+   "shortage_units": 2992.0,
+   "overstock_units": 11215.0,
+   "fill_rate": 0.9390718227543935,
+   "stockout_day_rate": 0.19444444444444445,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "hist_gbm",
+   "cost_vs_policy_baseline_pct": -15.96537228950764
+  },
+  {
+   "total_cost": 20375.0,
+   "shortage_units": 2981.0,
+   "overstock_units": 11432.0,
+   "fill_rate": 0.9392958234060317,
+   "stockout_day_rate": 0.1984126984126984,
+   "n": 2016,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "lightgbm",
+   "cost_vs_policy_baseline_pct": -15.199567153618842
+  }
+ ],
+ "failure_cases": {
+  "n_series": 24,
+  "n_series_model_loses": 0,
+  "share_days_model_loses": 0.3948412698412698,
+  "series": [],
+  "closest_series": [
+   {
+    "location": "S04_Outlet",
+    "item": "bread_loaf",
+    "model_wape": 0.2218121073000617,
+    "baseline_wape": 0.24010327022375216,
+    "gap": -0.018291162923690457,
+    "mean_units": 27.666666666666668
+   },
+   {
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "model_wape": 0.21253549360041635,
+    "baseline_wape": 0.23099027409372236,
+    "gap": -0.01845478049330601,
+    "mean_units": 67.32142857142857
+   },
+   {
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "model_wape": 0.17665969965248451,
+    "baseline_wape": 0.20918856048166393,
+    "gap": -0.03252886082917941,
+    "mean_units": 87.0
+   },
+   {
+    "location": "S03_Station",
+    "item": "milk_1l",
+    "model_wape": 0.1806774306689309,
+    "baseline_wape": 0.21331138287864534,
+    "gap": -0.032633952209714434,
+    "mean_units": 50.61904761904762
+   },
+   {
+    "location": "S02_Suburb",
+    "item": "milk_1l",
+    "model_wape": 0.15968814086257596,
+    "baseline_wape": 0.19264210919970082,
+    "gap": -0.032953968337124856,
+    "mean_units": 63.666666666666664
+   },
+   {
+    "location": "S04_Outlet",
+    "item": "milk_1l",
+    "model_wape": 0.18060458073115598,
+    "baseline_wape": 0.21415622940013185,
+    "gap": -0.033551648668975864,
+    "mean_units": 36.11904761904762
+   },
+   {
+    "location": "S02_Suburb",
+    "item": "bread_loaf",
+    "model_wape": 0.20097120051556797,
+    "baseline_wape": 0.2366911427260211,
+    "gap": -0.03571994221045313,
+    "mean_units": 51.88095238095238
+   },
+   {
+    "location": "S03_Station",
+    "item": "bread_loaf",
+    "model_wape": 0.1828418067331078,
+    "baseline_wape": 0.21963503649635036,
+    "gap": -0.03679322976324256,
+    "mean_units": 40.773809523809526
+   },
+   {
+    "location": "S01_Downtown",
+    "item": "coffee_250g",
+    "model_wape": 0.28490331797094837,
+    "baseline_wape": 0.32642777155655095,
+    "gap": -0.04152445358560258,
+    "mean_units": 31.892857142857142
+   },
+   {
+    "location": "S02_Suburb",
+    "item": "coffee_250g",
+    "model_wape": 0.2755624295302276,
+    "baseline_wape": 0.32702582368655386,
+    "gap": -0.05146339415632628,
+    "mean_units": 26.738095238095237
+   },
+   {
+    "location": "S04_Outlet",
+    "item": "coffee_250g",
+    "model_wape": 0.3328402684819265,
+    "baseline_wape": 0.3888888888888889,
+    "gap": -0.0560486204069624,
+    "mean_units": 14.464285714285714
+   },
+   {
+    "location": "S03_Station",
+    "item": "coffee_250g",
+    "model_wape": 0.301007542507828,
+    "baseline_wape": 0.37283840190816936,
+    "gap": -0.07183085940034134,
+    "mean_units": 19.964285714285715
+   },
+   {
+    "location": "S03_Station",
+    "item": "ice_cream_tub",
+    "model_wape": 0.38475551007043457,
+    "baseline_wape": 0.45864427860696516,
+    "gap": -0.07388876853653059,
+    "mean_units": 9.571428571428571
+   },
+   {
+    "location": "S04_Outlet",
+    "item": "batteries_aa",
+    "model_wape": 0.7183040844627256,
+    "baseline_wape": 0.7931034482758621,
+    "gap": -0.07479936381313645,
+    "mean_units": 1.7261904761904763
+   },
+   {
+    "location": "S03_Station",
+    "item": "batteries_aa",
+    "model_wape": 0.7242180360756164,
+    "baseline_wape": 0.8,
+    "gap": -0.07578196392438363,
+    "mean_units": 2.619047619047619
+   }
+  ],
+  "days": [
+   {
+    "date": "2025-11-02",
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "units": 63,
+    "promo": 1,
+    "model_forecast": 113.05,
+    "baseline_forecast": 84.5,
+    "extra_abs_error": 28.55
+   },
+   {
+    "date": "2025-12-30",
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "units": 96,
+    "promo": 0,
+    "model_forecast": 68.9,
+    "baseline_forecast": 93.0,
+    "extra_abs_error": 24.1
+   },
+   {
+    "date": "2025-12-20",
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "units": 112,
+    "promo": 0,
+    "model_forecast": 70.42,
+    "baseline_forecast": 93.25,
+    "extra_abs_error": 22.83
+   },
+   {
+    "date": "2025-11-01",
+    "location": "S01_Downtown",
+    "item": "coffee_250g",
+    "units": 23,
+    "promo": 1,
+    "model_forecast": 47.89,
+    "baseline_forecast": 19.25,
+    "extra_abs_error": 21.14
+   },
+   {
+    "date": "2025-10-11",
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "units": 96,
+    "promo": 0,
+    "model_forecast": 69.19,
+    "baseline_forecast": 85.75,
+    "extra_abs_error": 16.56
+   },
+   {
+    "date": "2025-12-06",
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "units": 99,
+    "promo": 0,
+    "model_forecast": 75.6,
+    "baseline_forecast": 91.0,
+    "extra_abs_error": 15.4
+   },
+   {
+    "date": "2025-12-21",
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "units": 113,
+    "promo": 0,
+    "model_forecast": 92.36,
+    "baseline_forecast": 107.75,
+    "extra_abs_error": 15.39
+   },
+   {
+    "date": "2025-11-19",
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "units": 81,
+    "promo": 0,
+    "model_forecast": 57.94,
+    "baseline_forecast": 72.75,
+    "extra_abs_error": 14.81
+   },
+   {
+    "date": "2025-12-29",
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "units": 87,
+    "promo": 0,
+    "model_forecast": 68.56,
+    "baseline_forecast": 92.25,
+    "extra_abs_error": 13.19
+   },
+   {
+    "date": "2025-10-26",
+    "location": "S02_Suburb",
+    "item": "ice_cream_tub",
+    "units": 18,
+    "promo": 1,
+    "model_forecast": 31.86,
+    "baseline_forecast": 17.0,
+    "extra_abs_error": 12.86
+   },
+   {
+    "date": "2025-10-24",
+    "location": "S01_Downtown",
+    "item": "milk_1l",
+    "units": 72,
+    "promo": 0,
+    "model_forecast": 89.22,
+    "baseline_forecast": 76.5,
+    "extra_abs_error": 12.72
+   },
+   {
+    "date": "2025-11-11",
+    "location": "S01_Downtown",
+    "item": "bread_loaf",
+    "units": 77,
+    "promo": 0,
+    "model_forecast": 54.36,
+    "baseline_forecast": 66.0,
+    "extra_abs_error": 11.64
+   },
+   {
+    "date": "2025-12-03",
+    "location": "S04_Outlet",
+    "item": "bread_loaf",
+    "units": 17,
+    "promo": 1,
+    "model_forecast": 32.79,
+    "baseline_forecast": 21.5,
+    "extra_abs_error": 11.29
+   },
+   {
+    "date": "2025-10-17",
+    "location": "S04_Outlet",
+    "item": "bread_loaf",
+    "units": 24,
+    "promo": 1,
+    "model_forecast": 40.46,
+    "baseline_forecast": 29.25,
+    "extra_abs_error": 11.21
+   },
+   {
+    "date": "2025-10-25",
+    "location": "S03_Station",
+    "item": "ice_cream_tub",
+    "units": 15,
+    "promo": 1,
+    "model_forecast": 26.36,
+    "baseline_forecast": 15.25,
+    "extra_abs_error": 11.11
+   }
+  ]
+ },
+ "dataset": "synthetic",
+ "target_label": "demand (sales equal demand in the simulator)",
+ "selected_model": "lightgbm",
+ "selection_rule": "hyper-parameters: lowest mean CV WAPE within each model family; model family: lowest CV quantile loss (mean pinball at 10/50/75/90% over total units) among learned models; the test period is not used",
+ "cv_ranking": [
+  "lightgbm",
+  "hist_gbm",
+  "poisson_glm",
+  "ridge"
+ ],
+ "best_baseline_cv": "ewma_14",
+ "policy_baseline": "weekday_mean_4w",
+ "interval_level": 0.8,
+ "best_params": {
+  "ridge": {
+   "alpha": 75.58375280096017
+  },
+  "poisson_glm": {
+   "alpha": 0.005854458885145861
+  },
+  "hist_gbm": {
+   "learning_rate": 0.02819679384446043,
+   "max_iter": 255,
+   "max_leaf_nodes": 28,
+   "min_samples_leaf": 84,
+   "l2_regularization": 0.1375113401618602
+  },
+  "lightgbm": {
+   "objective": "poisson",
+   "learning_rate": 0.12637594178793582,
+   "n_estimators": 119,
+   "num_leaves": 33,
+   "min_child_samples": 97,
+   "subsample": 0.9416036285367381,
+   "colsample_bytree": 0.6202838583864244,
+   "reg_lambda": 0.10374812345269376
+  }
+ },
+ "error_scale": {
+  "same_weekday_last_week": "sqrt",
+  "weekday_mean_4w": "sqrt",
+  "ewma_14": "sqrt",
+  "ridge": "sqrt",
+  "poisson_glm": "sqrt",
+  "hist_gbm": "sqrt",
+  "lightgbm": "sqrt"
+ },
+ "splits": {
+  "cv": [
+   {
+    "name": "cv_1",
+    "start": "2025-06-19",
+    "end": "2025-07-16"
+   },
+   {
+    "name": "cv_2",
+    "start": "2025-07-17",
+    "end": "2025-08-13"
+   },
+   {
+    "name": "cv_3",
+    "start": "2025-08-14",
+    "end": "2025-09-10"
+   },
+   {
+    "name": "cv_4",
+    "start": "2025-09-11",
+    "end": "2025-10-08"
+   }
+  ],
+  "test": [
+   {
+    "name": "test_1",
+    "start": "2025-10-09",
+    "end": "2025-11-05",
+    "calib_start": "2025-08-14"
+   },
+   {
+    "name": "test_2",
+    "start": "2025-11-06",
+    "end": "2025-12-03",
+    "calib_start": "2025-09-11"
+   },
+   {
+    "name": "test_3",
+    "start": "2025-12-04",
+    "end": "2025-12-31",
+    "calib_start": "2025-10-09"
+   }
+  ]
+ },
+ "data": {
+  "rows": 17544,
+  "series": 24,
+  "first_date": "2024-01-01",
+  "last_date": "2025-12-31",
+  "train_rows_before_test": 14856,
+  "test_rows_scored": 2016,
+  "closed_days_excluded_from_scoring": 0
+ },
+ "n_search": 20,
+ "seed": 7,
+ "tracking_backend": "mlflow-file-store+jsonl",
+ "oracle_true_mean": {
+  "wape": 0.2284014580406052,
+  "mae": 5.563546825396825,
+  "bias": 0.005824990327244587,
+  "n": 2016
+ },
+ "explainability": {
+  "method": "shap.TreeExplainer (mean |SHAP| on the model's log scale)",
+  "n_rows": 2000,
+  "top_features": [
+   {
+    "feature": "roll_mean_28",
+    "importance": 0.3983
+   },
+   {
+    "feature": "ewm_14",
+    "importance": 0.3287
+   },
+   {
+    "feature": "roll_mean_7",
+    "importance": 0.2615
+   },
+   {
+    "feature": "wd_mean_4",
+    "importance": 0.0925
+   },
+   {
+    "feature": "dow",
+    "importance": 0.0854
+   },
+   {
+    "feature": "promo",
+    "importance": 0.0686
+   },
+   {
+    "feature": "expanding_mean",
+    "importance": 0.0317
+   },
+   {
+    "feature": "item_code",
+    "importance": 0.0249
+   },
+   {
+    "feature": "promo_share_28",
+    "importance": 0.0248
+   },
+   {
+    "feature": "doy_cos",
+    "importance": 0.0247
+   }
+  ]
+ },
+ "runtime_seconds": 409.3
+}

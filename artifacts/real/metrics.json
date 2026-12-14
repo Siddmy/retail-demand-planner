@@ -1,0 +1,1495 @@
+{
+ "model_table": [
+  {
+   "model": "same_weekday_last_week",
+   "kind": "baseline",
+   "cv_wape": 1.2536547547805703,
+   "cv_mae": 33.50555339889579,
+   "cv_bias": -0.039838282663965295,
+   "cv_qloss": 0.5382831083180126,
+   "error_scale": "sqrt",
+   "test_wape": 1.1255173153211107,
+   "test_mae": 34.714616402116405,
+   "test_bias": -0.003924091347700225,
+   "test_n": 6048,
+   "test_coverage": 0.81630291005291,
+   "test_qloss": 0.4804586091479876,
+   "test_interval_width": 97.40813443286807
+  },
+  {
+   "model": "weekday_mean_4w",
+   "kind": "baseline",
+   "cv_wape": 1.1079448413985382,
+   "cv_mae": 29.534285498619738,
+   "cv_bias": 0.009052578983277732,
+   "cv_qloss": 0.4336431973901424,
+   "error_scale": "linear",
+   "test_wape": 0.9835638468961081,
+   "test_mae": 30.336309523809526,
+   "test_bias": -0.052079982845502304,
+   "test_n": 6048,
+   "test_coverage": 0.8134920634920635,
+   "test_qloss": 0.3858660605152284,
+   "test_interval_width": 112.93700826067109
+  },
+  {
+   "model": "ewma_14",
+   "kind": "baseline",
+   "cv_wape": 0.9550493373730351,
+   "cv_mae": 25.53518963944899,
+   "cv_bias": -0.15630186060885162,
+   "cv_qloss": 0.3741449632267541,
+   "error_scale": "linear",
+   "test_wape": 0.8390730544171999,
+   "test_mae": 25.87974331530828,
+   "test_bias": -0.1883987502573469,
+   "test_n": 6048,
+   "test_coverage": 0.8050595238095238,
+   "test_qloss": 0.3338377023925604,
+   "test_interval_width": 68.4609444702651
+  },
+  {
+   "model": "ridge",
+   "kind": "learned",
+   "cv_wape": 0.8219923968371227,
+   "cv_mae": 22.06782843106214,
+   "cv_bias": -0.5605194610292797,
+   "cv_qloss": 0.363284087307229,
+   "error_scale": "linear",
+   "test_wape": 0.7784273757778961,
+   "test_mae": 24.009233246959116,
+   "test_bias": -0.5558243241497041,
+   "test_n": 6048,
+   "test_coverage": 0.8101851851851852,
+   "test_qloss": 0.33350872435617845,
+   "test_interval_width": 74.52308173999823
+  },
+  {
+   "model": "poisson_glm",
+   "kind": "learned",
+   "cv_wape": 1.0536877408215597,
+   "cv_mae": 28.14621116199838,
+   "cv_bias": 0.11390809301391953,
+   "cv_qloss": 0.3650518705139592,
+   "error_scale": "linear",
+   "test_wape": 0.9402054847910488,
+   "test_mae": 28.99899654975566,
+   "test_bias": 0.08814223432735412,
+   "test_n": 6048,
+   "test_coverage": 0.7992724867724867,
+   "test_qloss": 0.33500231681718334,
+   "test_interval_width": 61.452266579926864
+  },
+  {
+   "model": "hist_gbm",
+   "kind": "learned",
+   "cv_wape": 1.0195887540228807,
+   "cv_mae": 27.218447218493367,
+   "cv_bias": -0.014375885352566132,
+   "cv_qloss": 0.38273366368840994,
+   "error_scale": "linear",
+   "test_wape": 0.9322300486926449,
+   "test_mae": 28.75300814866501,
+   "test_bias": -0.021247278954339293,
+   "test_n": 6048,
+   "test_coverage": 0.8139880952380952,
+   "test_qloss": 0.3450733768352559,
+   "test_interval_width": 73.36053320511004
+  },
+  {
+   "model": "lightgbm",
+   "kind": "learned",
+   "cv_wape": 0.9523717061451199,
+   "cv_mae": 25.467163186611852,
+   "cv_bias": -0.14051872554011943,
+   "cv_qloss": 0.383947690877811,
+   "error_scale": "linear",
+   "test_wape": 0.881249751583793,
+   "test_mae": 27.18060989755965,
+   "test_bias": -0.10583871525714827,
+   "test_n": 6048,
+   "test_coverage": 0.8133267195767195,
+   "test_qloss": 0.3406713573439405,
+   "test_interval_width": 82.13760385963955
+  }
+ ],
+ "selected_blocks": [
+  {
+   "block": "test_1",
+   "start": "2011-09-16",
+   "end": "2011-10-13",
+   "wape": 0.7742500624761727,
+   "mae": 21.995845152875912,
+   "bias": -0.5255802759917849,
+   "n": 2016,
+   "baseline_wape": 1.0398529848270563,
+   "coverage": 0.814484126984127
+  },
+  {
+   "block": "test_2",
+   "start": "2011-10-14",
+   "end": "2011-11-10",
+   "wape": 0.8170663201619397,
+   "mae": 23.098335177911345,
+   "bias": -0.5312419644047115,
+   "n": 2016,
+   "baseline_wape": 1.0452651249298146,
+   "coverage": 0.7906746031746031
+  },
+  {
+   "block": "test_3",
+   "start": "2011-11-11",
+   "end": "2011-12-08",
+   "wape": 0.751269112843191,
+   "mae": 26.933519410090096,
+   "bias": -0.5991749324753368,
+   "n": 2016,
+   "baseline_wape": 0.8903043929436181,
+   "coverage": 0.8253968253968254
+  }
+ ],
+ "segments": {
+  "location": [
+   {
+    "segment": "location",
+    "value": "REST",
+    "wape": 1.0477831254478458,
+    "mae": 9.680437478861899,
+    "bias": -0.8133164708661345,
+    "n": 2448,
+    "mean_units": 9.238970588235293,
+    "baseline_wape": 1.5151876906751558,
+    "coverage": 0.8035130718954249
+   },
+   {
+    "segment": "location",
+    "value": "UK",
+    "wape": 0.7412634696128965,
+    "mae": 33.75281436926523,
+    "bias": -0.5202972786326899,
+    "n": 3600,
+    "mean_units": 45.534166666666664,
+    "baseline_wape": 0.9102139419117512,
+    "coverage": 0.8147222222222222
+   }
+  ],
+  "item": [
+   {
+    "segment": "item",
+    "value": "20685",
+    "wape": 0.9163755915682326,
+    "mae": 4.594605396612944,
+    "bias": -0.3498290686313567,
+    "n": 144,
+    "mean_units": 5.013888888888889,
+    "baseline_wape": 1.074792243767313,
+    "coverage": 0.8472222222222222
+   },
+   {
+    "segment": "item",
+    "value": "20719",
+    "wape": 0.8266497490012652,
+    "mae": 17.991113287291423,
+    "bias": -0.5641488228765628,
+    "n": 144,
+    "mean_units": 21.76388888888889,
+    "baseline_wape": 0.8246649649010849,
+    "coverage": 0.75
+   },
+   {
+    "segment": "item",
+    "value": "20723",
+    "wape": 0.7022442513037481,
+    "mae": 11.206647843722314,
+    "bias": -0.4335695221507049,
+    "n": 144,
+    "mean_units": 15.958333333333334,
+    "baseline_wape": 0.7368363794604004,
+    "coverage": 0.8402777777777778
+   },
+   {
+    "segment": "item",
+    "value": "20724",
+    "wape": 0.72361255841267,
+    "mae": 27.653054923228634,
+    "bias": -0.5496603798924659,
+    "n": 144,
+    "mean_units": 38.21527777777778,
+    "baseline_wape": 0.7438215518807922,
+    "coverage": 0.8125
+   },
+   {
+    "segment": "item",
+    "value": "20725",
+    "wape": 0.6273772163620299,
+    "mae": 19.771095887853416,
+    "bias": -0.36911565661031454,
+    "n": 144,
+    "mean_units": 31.51388888888889,
+    "baseline_wape": 0.8169347730277655,
+    "coverage": 0.8125
+   },
+   {
+    "segment": "item",
+    "value": "20726",
+    "wape": 0.8123036403239701,
+    "mae": 10.90404817184885,
+    "bias": -0.36541025679370265,
+    "n": 144,
+    "mean_units": 13.42361111111111,
+    "baseline_wape": 1.0305225038799792,
+    "coverage": 0.8541666666666666
+   },
+   {
+    "segment": "item",
+    "value": "20727",
+    "wape": 0.5299943072990506,
+    "mae": 11.965357590480648,
+    "bias": -0.3353982705856019,
+    "n": 144,
+    "mean_units": 22.57638888888889,
+    "baseline_wape": 0.7245462934481698,
+    "coverage": 0.9375
+   },
+   {
+    "segment": "item",
+    "value": "20728",
+    "wape": 0.6892147735422324,
+    "mae": 11.587423380178782,
+    "bias": -0.34744155701845014,
+    "n": 144,
+    "mean_units": 16.8125,
+    "baseline_wape": 0.9162536142090045,
+    "coverage": 0.875
+   },
+   {
+    "segment": "item",
+    "value": "20914",
+    "wape": 0.7070998723810121,
+    "mae": 7.709352775265202,
+    "bias": -0.3990577805366643,
+    "n": 144,
+    "mean_units": 10.902777777777779,
+    "baseline_wape": 0.9027070063694268,
+    "coverage": 0.9166666666666666
+   },
+   {
+    "segment": "item",
+    "value": "21034",
+    "wape": 0.579101614466699,
+    "mae": 5.823188456581807,
+    "bias": -0.3591674022919392,
+    "n": 72,
+    "mean_units": 10.055555555555555,
+    "baseline_wape": 0.586671270718232,
+    "coverage": 0.9583333333333334
+   },
+   {
+    "segment": "item",
+    "value": "21080",
+    "wape": 0.9331639219532512,
+    "mae": 15.55921233756775,
+    "bias": -0.4521708288407094,
+    "n": 144,
+    "mean_units": 16.67361111111111,
+    "baseline_wape": 1.2263640149937527,
+    "coverage": 0.7708333333333334
+   },
+   {
+    "segment": "item",
+    "value": "21175",
+    "wape": 0.7881124745221787,
+    "mae": 32.89274980471038,
+    "bias": -0.60901172371259,
+    "n": 72,
+    "mean_units": 41.736111111111114,
+    "baseline_wape": 0.9873544093178036,
+    "coverage": 0.7222222222222222
+   },
+   {
+    "segment": "item",
+    "value": "21212",
+    "wape": 0.7415321613731493,
+    "mae": 33.81180674705624,
+    "bias": -0.43273212031360025,
+    "n": 144,
+    "mean_units": 45.59722222222222,
+    "baseline_wape": 1.0970149253731343,
+    "coverage": 0.625
+   },
+   {
+    "segment": "item",
+    "value": "21213",
+    "wape": 0.8322315505272018,
+    "mae": 16.974055999294386,
+    "bias": -0.45829139334952473,
+    "n": 144,
+    "mean_units": 20.395833333333332,
+    "baseline_wape": 1.4743786176370446,
+    "coverage": 0.7986111111111112
+   },
+   {
+    "segment": "item",
+    "value": "21232",
+    "wape": 0.8505034209711982,
+    "mae": 21.109022406604602,
+    "bias": -0.5654523431734944,
+    "n": 144,
+    "mean_units": 24.819444444444443,
+    "baseline_wape": 1.10170677112479,
+    "coverage": 0.7569444444444444
+   },
+   {
+    "segment": "item",
+    "value": "21731",
+    "wape": 0.8384199360520018,
+    "mae": 24.424802998181583,
+    "bias": -0.6986038600000866,
+    "n": 144,
+    "mean_units": 29.131944444444443,
+    "baseline_wape": 0.9874255065554232,
+    "coverage": 0.6805555555555556
+   },
+   {
+    "segment": "item",
+    "value": "21754",
+    "wape": 0.6036292137196927,
+    "mae": 4.0661134535284855,
+    "bias": -0.026596855565258388,
+    "n": 72,
+    "mean_units": 6.736111111111111,
+    "baseline_wape": 0.709278350515464,
+    "coverage": 0.9027777777777778
+   },
+   {
+    "segment": "item",
+    "value": "21755",
+    "wape": 0.8113081248162659,
+    "mae": 4.203026813284266,
+    "bias": -0.11435533037688239,
+    "n": 72,
+    "mean_units": 5.180555555555555,
+    "baseline_wape": 0.9953083109919572,
+    "coverage": 0.9027777777777778
+   },
+   {
+    "segment": "item",
+    "value": "21790",
+    "wape": 0.7262642470042364,
+    "mae": 30.195444769544192,
+    "bias": -0.6102442049962457,
+    "n": 144,
+    "mean_units": 41.576388888888886,
+    "baseline_wape": 0.9325204609988308,
+    "coverage": 0.8263888888888888
+   },
+   {
+    "segment": "item",
+    "value": "21843",
+    "wape": 0.965034694628624,
+    "mae": 4.530301760895485,
+    "bias": -0.6126146526858742,
+    "n": 144,
+    "mean_units": 4.694444444444445,
+    "baseline_wape": 1.2588757396449703,
+    "coverage": 0.9027777777777778
+   },
+   {
+    "segment": "item",
+    "value": "21928",
+    "wape": 0.8501864329328965,
+    "mae": 13.26645079722374,
+    "bias": -0.49891163201025085,
+    "n": 144,
+    "mean_units": 15.604166666666666,
+    "baseline_wape": 1.112372051624388,
+    "coverage": 0.8402777777777778
+   },
+   {
+    "segment": "item",
+    "value": "21929",
+    "wape": 0.8636147828956171,
+    "mae": 12.870259195097184,
+    "bias": -0.5342518353148931,
+    "n": 144,
+    "mean_units": 14.902777777777779,
+    "baseline_wape": 1.2836672879776327,
+    "coverage": 0.8333333333333334
+   },
+   {
+    "segment": "item",
+    "value": "21931",
+    "wape": 0.7319233076704516,
+    "mae": 17.88637583119666,
+    "bias": -0.4030489891266395,
+    "n": 144,
+    "mean_units": 24.4375,
+    "baseline_wape": 0.9858624609263995,
+    "coverage": 0.8819444444444444
+   },
+   {
+    "segment": "item",
+    "value": "21975",
+    "wape": 0.949135783611015,
+    "mae": 12.958339934578163,
+    "bias": -0.5083571155856987,
+    "n": 144,
+    "mean_units": 13.652777777777779,
+    "baseline_wape": 1.6790437436419126,
+    "coverage": 0.7708333333333334
+   },
+   {
+    "segment": "item",
+    "value": "21977",
+    "wape": 0.8557635388825772,
+    "mae": 21.893283869745932,
+    "bias": -0.518531371102578,
+    "n": 144,
+    "mean_units": 25.583333333333332,
+    "baseline_wape": 1.472041259500543,
+    "coverage": 0.7847222222222222
+   },
+   {
+    "segment": "item",
+    "value": "22083",
+    "wape": 0.7555860047374794,
+    "mae": 7.183314170038953,
+    "bias": -0.48084558754363754,
+    "n": 144,
+    "mean_units": 9.506944444444445,
+    "baseline_wape": 0.7613221329437546,
+    "coverage": 0.8194444444444444
+   },
+   {
+    "segment": "item",
+    "value": "22090",
+    "wape": 1.0122119336007902,
+    "mae": 5.974862108060219,
+    "bias": -0.2153030432791054,
+    "n": 144,
+    "mean_units": 5.902777777777778,
+    "baseline_wape": 1.2638235294117648,
+    "coverage": 0.7847222222222222
+   },
+   {
+    "segment": "item",
+    "value": "22139",
+    "wape": 0.6295133988932848,
+    "mae": 8.05252556084327,
+    "bias": -0.44216726049815214,
+    "n": 144,
+    "mean_units": 12.791666666666666,
+    "baseline_wape": 0.6883821932681867,
+    "coverage": 0.8888888888888888
+   },
+   {
+    "segment": "item",
+    "value": "22149",
+    "wape": 1.043100118521996,
+    "mae": 31.29300355565988,
+    "bias": -0.7474097778914058,
+    "n": 72,
+    "mean_units": 30.0,
+    "baseline_wape": 1.8091435185185185,
+    "coverage": 0.625
+   },
+   {
+    "segment": "item",
+    "value": "22178",
+    "wape": 0.8030014613103383,
+    "mae": 72.01361716223408,
+    "bias": -0.611809064131167,
+    "n": 72,
+    "mean_units": 89.68055555555556,
+    "baseline_wape": 1.0556372928604616,
+    "coverage": 0.7361111111111112
+   },
+   {
+    "segment": "item",
+    "value": "22197",
+    "wape": 0.8226404400323819,
+    "mae": 153.29676088770094,
+    "bias": -0.7782995819664855,
+    "n": 144,
+    "mean_units": 186.34722222222223,
+    "baseline_wape": 0.8797421182082433,
+    "coverage": 0.7777777777777778
+   },
+   {
+    "segment": "item",
+    "value": "22355",
+    "wape": 0.8145770022549526,
+    "mae": 29.31345851170253,
+    "bias": -0.5888487554013672,
+    "n": 144,
+    "mean_units": 35.986111111111114,
+    "baseline_wape": 0.6424642994982632,
+    "coverage": 0.8125
+   },
+   {
+    "segment": "item",
+    "value": "22356",
+    "wape": 0.7681607504719902,
+    "mae": 14.547044212063314,
+    "bias": -0.5392659632744633,
+    "n": 144,
+    "mean_units": 18.9375,
+    "baseline_wape": 0.8749541620828749,
+    "coverage": 0.8541666666666666
+   },
+   {
+    "segment": "item",
+    "value": "47566",
+    "wape": 0.7151540916253134,
+    "mae": 10.22571024067028,
+    "bias": -0.1412341436035056,
+    "n": 144,
+    "mean_units": 14.29861111111111,
+    "baseline_wape": 1.0109276347741623,
+    "coverage": 0.9097222222222222
+   },
+   {
+    "segment": "item",
+    "value": "48138",
+    "wape": 0.9486173862456106,
+    "mae": 7.588939089964885,
+    "bias": -0.26241280699327063,
+    "n": 72,
+    "mean_units": 8.0,
+    "baseline_wape": 2.0611979166666665,
+    "coverage": 0.7638888888888888
+   },
+   {
+    "segment": "item",
+    "value": "48194",
+    "wape": 0.9229519486775289,
+    "mae": 5.512074137935242,
+    "bias": -0.2327533546648274,
+    "n": 72,
+    "mean_units": 5.972222222222222,
+    "baseline_wape": 2.122093023255814,
+    "coverage": 0.8194444444444444
+   },
+   {
+    "segment": "item",
+    "value": "82494L",
+    "wape": 0.640208173634469,
+    "mae": 19.24181232979154,
+    "bias": -0.40297717360916957,
+    "n": 72,
+    "mean_units": 30.055555555555557,
+    "baseline_wape": 0.6523798521256932,
+    "coverage": 0.9027777777777778
+   },
+   {
+    "segment": "item",
+    "value": "82580",
+    "wape": 0.8974400262530754,
+    "mae": 15.804916017901384,
+    "bias": -0.5470713780952933,
+    "n": 72,
+    "mean_units": 17.61111111111111,
+    "baseline_wape": 1.1916403785488958,
+    "coverage": 0.8055555555555556
+   },
+   {
+    "segment": "item",
+    "value": "82600",
+    "wape": 1.03001407009315,
+    "mae": 26.107995526666645,
+    "bias": -0.7768122220583993,
+    "n": 72,
+    "mean_units": 25.34722222222222,
+    "baseline_wape": 1.394931506849315,
+    "coverage": 0.6388888888888888
+   },
+   {
+    "segment": "item",
+    "value": "84836",
+    "wape": 0.7181915093742881,
+    "mae": 18.832577356925775,
+    "bias": -0.4201411339323201,
+    "n": 72,
+    "mean_units": 26.22222222222222,
+    "baseline_wape": 0.9022775423728814,
+    "coverage": 0.8333333333333334
+   },
+   {
+    "segment": "item",
+    "value": "84879",
+    "wape": 0.6614478201002402,
+    "mae": 49.85203605241602,
+    "bias": -0.5314959868261102,
+    "n": 144,
+    "mean_units": 75.36805555555556,
+    "baseline_wape": 0.7647885377315028,
+    "coverage": 0.875
+   },
+   {
+    "segment": "item",
+    "value": "84946",
+    "wape": 0.6559933871072878,
+    "mae": 58.61118693418309,
+    "bias": -0.5345339183010188,
+    "n": 72,
+    "mean_units": 89.34722222222223,
+    "baseline_wape": 0.6734416290999534,
+    "coverage": 0.8611111111111112
+   },
+   {
+    "segment": "item",
+    "value": "84970S",
+    "wape": 0.8564355807370188,
+    "mae": 9.985800972621213,
+    "bias": -0.47313410433624276,
+    "n": 144,
+    "mean_units": 11.659722222222221,
+    "baseline_wape": 1.1393686718284692,
+    "coverage": 0.8125
+   },
+   {
+    "segment": "item",
+    "value": "84978",
+    "wape": 0.8021353001684972,
+    "mae": 23.429035225754856,
+    "bias": -0.4505765553407674,
+    "n": 72,
+    "mean_units": 29.208333333333332,
+    "baseline_wape": 0.8869472182596291,
+    "coverage": 0.7361111111111112
+   },
+   {
+    "segment": "item",
+    "value": "84991",
+    "wape": 0.9155608901137251,
+    "mae": 24.1542765384864,
+    "bias": -0.598288434729352,
+    "n": 144,
+    "mean_units": 26.381944444444443,
+    "baseline_wape": 1.5664648591734667,
+    "coverage": 0.7361111111111112
+   },
+   {
+    "segment": "item",
+    "value": "84992",
+    "wape": 0.9386358290879436,
+    "mae": 16.57604800951834,
+    "bias": -0.6572119160911001,
+    "n": 144,
+    "mean_units": 17.65972222222222,
+    "baseline_wape": 1.4677546205269367,
+    "coverage": 0.7430555555555556
+   },
+   {
+    "segment": "item",
+    "value": "85099B",
+    "wape": 0.7307023309296489,
+    "mae": 77.86039281794814,
+    "bias": -0.5958092199564786,
+    "n": 144,
+    "mean_units": 106.55555555555556,
+    "baseline_wape": 0.9609293534932221,
+    "coverage": 0.7708333333333334
+   },
+   {
+    "segment": "item",
+    "value": "85099C",
+    "wape": 0.8003112681253038,
+    "mae": 41.438338994043505,
+    "bias": -0.5244560823807851,
+    "n": 72,
+    "mean_units": 51.77777777777778,
+    "baseline_wape": 0.9625804721030042,
+    "coverage": 0.7083333333333334
+   },
+   {
+    "segment": "item",
+    "value": "85099F",
+    "wape": 0.9131439080467969,
+    "mae": 48.472722452150805,
+    "bias": -0.5956767968650153,
+    "n": 72,
+    "mean_units": 53.083333333333336,
+    "baseline_wape": 1.2270408163265305,
+    "coverage": 0.6527777777777778
+   },
+   {
+    "segment": "item",
+    "value": "85123A",
+    "wape": 0.7379030959173155,
+    "mae": 44.83786173108688,
+    "bias": -0.5092083377588139,
+    "n": 144,
+    "mean_units": 60.763888888888886,
+    "baseline_wape": 0.9359714285714286,
+    "coverage": 0.8402777777777778
+   }
+  ],
+  "promo_flag": [
+   {
+    "segment": "promo_flag",
+    "value": "no promo",
+    "wape": 0.7784273757778961,
+    "mae": 24.009233246959116,
+    "bias": -0.5558243241497041,
+    "n": 6048,
+    "mean_units": 30.84325396825397,
+    "baseline_wape": 0.9835638468961081,
+    "coverage": 0.8101851851851852
+   }
+  ],
+  "weekday": [
+   {
+    "segment": "weekday",
+    "value": "Friday",
+    "wape": 0.7746280358855516,
+    "mae": 24.045745280614,
+    "bias": -0.5553165011690069,
+    "n": 1008,
+    "mean_units": 31.041666666666668,
+    "baseline_wape": 0.9189357622243528,
+    "coverage": 0.8025793650793651
+   },
+   {
+    "segment": "weekday",
+    "value": "Monday",
+    "wape": 0.8179810553055877,
+    "mae": 29.59987794972879,
+    "bias": -0.6286186234184401,
+    "n": 1008,
+    "mean_units": 36.18650793650794,
+    "baseline_wape": 1.0222680666739774,
+    "coverage": 0.7916666666666666
+   },
+   {
+    "segment": "weekday",
+    "value": "Sunday",
+    "wape": 0.8036546872301775,
+    "mae": 10.736125018096796,
+    "bias": -0.4488692642110344,
+    "n": 1008,
+    "mean_units": 13.359126984126984,
+    "baseline_wape": 1.1045781969404427,
+    "coverage": 0.8402777777777778
+   },
+   {
+    "segment": "weekday",
+    "value": "Thursday",
+    "wape": 0.7877467637407427,
+    "mae": 29.919528620847554,
+    "bias": -0.5597697205327146,
+    "n": 1008,
+    "mean_units": 37.98115079365079,
+    "baseline_wape": 1.0354577510774454,
+    "coverage": 0.7827380952380952
+   },
+   {
+    "segment": "weekday",
+    "value": "Tuesday",
+    "wape": 0.705067933363505,
+    "mae": 22.043165527795136,
+    "bias": -0.4784875221465053,
+    "n": 1008,
+    "mean_units": 31.26388888888889,
+    "baseline_wape": 0.9007266611664657,
+    "coverage": 0.8511904761904762
+   },
+   {
+    "segment": "weekday",
+    "value": "Wednesday",
+    "wape": 0.7866356343842352,
+    "mae": 27.71095708467243,
+    "bias": -0.586437527446867,
+    "n": 1008,
+    "mean_units": 35.22718253968254,
+    "baseline_wape": 0.972429524909178,
+    "coverage": 0.7926587301587301
+   }
+  ],
+  "tier": [
+   {
+    "segment": "tier",
+    "value": "high",
+    "wape": 0.7394321145974292,
+    "mae": 49.03872704448228,
+    "bias": -0.5398849205434527,
+    "n": 2016,
+    "mean_units": 66.31944444444444,
+    "baseline_wape": 0.911357516828721,
+    "coverage": 0.7916666666666666
+   },
+   {
+    "segment": "tier",
+    "value": "low",
+    "wape": 1.0360555503462936,
+    "mae": 6.286739854854271,
+    "bias": -0.7505074493798831,
+    "n": 2016,
+    "mean_units": 6.067956349206349,
+    "baseline_wape": 1.4930107087386577,
+    "coverage": 0.8606150793650794
+   },
+   {
+    "segment": "tier",
+    "value": "mid",
+    "wape": 0.8292092843240388,
+    "mae": 16.702232841540795,
+    "bias": -0.5496564119969967,
+    "n": 2016,
+    "mean_units": 20.14236111111111,
+    "baseline_wape": 1.067833132218583,
+    "coverage": 0.7782738095238095
+   }
+  ]
+ },
+ "cost_simulation": [
+  {
+   "total_cost": 209954.0,
+   "shortage_units": 105343.0,
+   "overstock_units": 104611.0,
+   "fill_rate": 0.4352792966655945,
+   "stockout_day_rate": 0.37136243386243384,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "same_weekday_last_week",
+   "cost_vs_policy_baseline_pct": 25.590854982562973
+  },
+  {
+   "total_cost": 167173.0,
+   "shortage_units": 109863.0,
+   "overstock_units": 57310.0,
+   "fill_rate": 0.41104856867159856,
+   "stockout_day_rate": 0.3794642857142857,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "weekday_mean_4w",
+   "cost_vs_policy_baseline_pct": 0.0
+  },
+  {
+   "total_cost": 153442.0,
+   "shortage_units": 135820.0,
+   "overstock_units": 17622.0,
+   "fill_rate": 0.27189878846360027,
+   "stockout_day_rate": 0.47883597883597884,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "ewma_14",
+   "cost_vs_policy_baseline_pct": -8.213646940594476
+  },
+  {
+   "total_cost": 150121.0,
+   "shortage_units": 136491.0,
+   "overstock_units": 13630.0,
+   "fill_rate": 0.26830170472820847,
+   "stockout_day_rate": 0.45982142857142855,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "ridge",
+   "cost_vs_policy_baseline_pct": -10.200211756683197
+  },
+  {
+   "total_cost": 155780.0,
+   "shortage_units": 141809.0,
+   "overstock_units": 13971.0,
+   "fill_rate": 0.23979307387155568,
+   "stockout_day_rate": 0.49090608465608465,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "poisson_glm",
+   "cost_vs_policy_baseline_pct": -6.815095739144484
+  },
+  {
+   "total_cost": 155217.0,
+   "shortage_units": 137051.0,
+   "overstock_units": 18166.0,
+   "fill_rate": 0.2652996676316072,
+   "stockout_day_rate": 0.47470238095238093,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "hist_gbm",
+   "cost_vs_policy_baseline_pct": -7.151872611007759
+  },
+  {
+   "total_cost": 150785.0,
+   "shortage_units": 126626.0,
+   "overstock_units": 24159.0,
+   "fill_rate": 0.3211858046531575,
+   "stockout_day_rate": 0.4348544973544973,
+   "n": 6048,
+   "ratio": "1:1",
+   "target_quantile": 0.5,
+   "model": "lightgbm",
+   "cost_vs_policy_baseline_pct": -9.803018430009637
+  },
+  {
+   "total_cost": 427289.0,
+   "shortage_units": 80602.0,
+   "overstock_units": 185483.0,
+   "fill_rate": 0.5679103677495443,
+   "stockout_day_rate": 0.2369378306878307,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "same_weekday_last_week",
+   "cost_vs_policy_baseline_pct": 11.347989013451754
+  },
+  {
+   "total_cost": 383742.0,
+   "shortage_units": 78625.0,
+   "overstock_units": 147867.0,
+   "fill_rate": 0.5785086308566527,
+   "stockout_day_rate": 0.24404761904761904,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "weekday_mean_4w",
+   "cost_vs_policy_baseline_pct": 0.0
+  },
+  {
+   "total_cost": 337837.0,
+   "shortage_units": 82045.0,
+   "overstock_units": 91702.0,
+   "fill_rate": 0.5601747614452665,
+   "stockout_day_rate": 0.24189814814814814,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "ewma_14",
+   "cost_vs_policy_baseline_pct": -11.962464364077952
+  },
+  {
+   "total_cost": 336535.0,
+   "shortage_units": 86054.0,
+   "overstock_units": 78373.0,
+   "fill_rate": 0.5386833923019192,
+   "stockout_day_rate": 0.24586640211640212,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "ridge",
+   "cost_vs_policy_baseline_pct": -12.301754824856282
+  },
+  {
+   "total_cost": 339010.0,
+   "shortage_units": 86249.0,
+   "overstock_units": 80263.0,
+   "fill_rate": 0.5376380400986384,
+   "stockout_day_rate": 0.2524801587301587,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "poisson_glm",
+   "cost_vs_policy_baseline_pct": -11.656790239275349
+  },
+  {
+   "total_cost": 351589.0,
+   "shortage_units": 84674.0,
+   "overstock_units": 97567.0,
+   "fill_rate": 0.5460812694328294,
+   "stockout_day_rate": 0.2465277777777778,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "hist_gbm",
+   "cost_vs_policy_baseline_pct": -8.378806594013689
+  },
+  {
+   "total_cost": 344506.0,
+   "shortage_units": 81298.0,
+   "overstock_units": 100612.0,
+   "fill_rate": 0.5641792645009114,
+   "stockout_day_rate": 0.24636243386243387,
+   "n": 6048,
+   "ratio": "3:1",
+   "target_quantile": 0.75,
+   "model": "lightgbm",
+   "cost_vs_policy_baseline_pct": -10.224577971658045
+  }
+ ],
+ "failure_cases": {
+  "n_series": 84,
+  "n_series_model_loses": 6,
+  "share_days_model_loses": 0.42939814814814814,
+  "series": [
+   {
+    "location": "UK",
+    "item": "22355",
+    "model_wape": 0.7946980674884354,
+    "baseline_wape": 0.590034965034965,
+    "gap": 0.2046631024534704,
+    "mean_units": 67.52777777777777
+   },
+   {
+    "location": "UK",
+    "item": "20719",
+    "model_wape": 0.7298734168819515,
+    "baseline_wape": 0.5915509813307803,
+    "gap": 0.13832243555117119,
+    "mean_units": 29.01388888888889
+   },
+   {
+    "location": "UK",
+    "item": "20724",
+    "model_wape": 0.6462848812374988,
+    "baseline_wape": 0.5819858802095195,
+    "gap": 0.06429900102797936,
+    "mean_units": 60.986111111111114
+   },
+   {
+    "location": "UK",
+    "item": "22356",
+    "model_wape": 0.6803585730542233,
+    "baseline_wape": 0.6478544776119403,
+    "gap": 0.032504095442283054,
+    "mean_units": 29.77777777777778
+   },
+   {
+    "location": "UK",
+    "item": "22083",
+    "model_wape": 0.7320644938866194,
+    "baseline_wape": 0.7093338497288924,
+    "gap": 0.022730644157727076,
+    "mean_units": 17.930555555555557
+   },
+   {
+    "location": "UK",
+    "item": "20723",
+    "model_wape": 0.6549144165689033,
+    "baseline_wape": 0.6349377394636015,
+    "gap": 0.01997667710530171,
+    "mean_units": 29.0
+   }
+  ],
+  "closest_series": [
+   {
+    "location": "UK",
+    "item": "22355",
+    "model_wape": 0.7946980674884354,
+    "baseline_wape": 0.590034965034965,
+    "gap": 0.2046631024534704,
+    "mean_units": 67.52777777777777
+   },
+   {
+    "location": "UK",
+    "item": "20719",
+    "model_wape": 0.7298734168819515,
+    "baseline_wape": 0.5915509813307803,
+    "gap": 0.13832243555117119,
+    "mean_units": 29.01388888888889
+   },
+   {
+    "location": "UK",
+    "item": "20724",
+    "model_wape": 0.6462848812374988,
+    "baseline_wape": 0.5819858802095195,
+    "gap": 0.06429900102797936,
+    "mean_units": 60.986111111111114
+   },
+   {
+    "location": "UK",
+    "item": "22356",
+    "model_wape": 0.6803585730542233,
+    "baseline_wape": 0.6478544776119403,
+    "gap": 0.032504095442283054,
+    "mean_units": 29.77777777777778
+   },
+   {
+    "location": "UK",
+    "item": "22083",
+    "model_wape": 0.7320644938866194,
+    "baseline_wape": 0.7093338497288924,
+    "gap": 0.022730644157727076,
+    "mean_units": 17.930555555555557
+   },
+   {
+    "location": "UK",
+    "item": "20723",
+    "model_wape": 0.6549144165689033,
+    "baseline_wape": 0.6349377394636015,
+    "gap": 0.01997667710530171,
+    "mean_units": 29.0
+   },
+   {
+    "location": "UK",
+    "item": "21034",
+    "model_wape": 0.579101614466699,
+    "baseline_wape": 0.586671270718232,
+    "gap": -0.007569656251532941,
+    "mean_units": 10.055555555555555
+   },
+   {
+    "location": "UK",
+    "item": "82494L",
+    "model_wape": 0.640208173634469,
+    "baseline_wape": 0.6523798521256932,
+    "gap": -0.012171678491224136,
+    "mean_units": 30.055555555555557
+   },
+   {
+    "location": "UK",
+    "item": "84946",
+    "model_wape": 0.6559933871072878,
+    "baseline_wape": 0.6734416290999534,
+    "gap": -0.017448241992665592,
+    "mean_units": 89.34722222222223
+   },
+   {
+    "location": "UK",
+    "item": "22139",
+    "model_wape": 0.5300605045288936,
+    "baseline_wape": 0.5558639833448994,
+    "gap": -0.025803478816005754,
+    "mean_units": 20.01388888888889
+   },
+   {
+    "location": "UK",
+    "item": "22197",
+    "model_wape": 0.8111784133130013,
+    "baseline_wape": 0.8474399779952061,
+    "gap": -0.03626156468220476,
+    "mean_units": 353.4583333333333
+   },
+   {
+    "location": "UK",
+    "item": "21731",
+    "model_wape": 0.7025249076018586,
+    "baseline_wape": 0.750844187168355,
+    "gap": -0.0483192795664964,
+    "mean_units": 28.791666666666668
+   },
+   {
+    "location": "UK",
+    "item": "20726",
+    "model_wape": 0.6852130632982416,
+    "baseline_wape": 0.7353629976580797,
+    "gap": -0.050149934359838055,
+    "mean_units": 17.791666666666668
+   },
+   {
+    "location": "UK",
+    "item": "84879",
+    "model_wape": 0.6355994654822839,
+    "baseline_wape": 0.6987104622871046,
+    "gap": -0.0631109968048208,
+    "mean_units": 142.70833333333334
+   },
+   {
+    "location": "UK",
+    "item": "84978",
+    "model_wape": 0.8021353001684972,
+    "baseline_wape": 0.8869472182596291,
+    "gap": -0.08481191809113187,
+    "mean_units": 29.208333333333332
+   }
+  ],
+  "days": [
+   {
+    "date": "2011-11-14",
+    "location": "UK",
+    "item": "22197",
+    "units": 1767,
+    "promo": 0,
+    "model_forecast": 95.37,
+    "baseline_forecast": 619.0,
+    "extra_abs_error": 523.63
+   },
+   {
+    "date": "2011-11-03",
+    "location": "UK",
+    "item": "85099B",
+    "units": 452,
+    "promo": 0,
+    "model_forecast": 86.46,
+    "baseline_forecast": 484.75,
+    "extra_abs_error": 332.79
+   },
+   {
+    "date": "2011-11-29",
+    "location": "UK",
+    "item": "22197",
+    "units": 796,
+    "promo": 0,
+    "model_forecast": 140.63,
+    "baseline_forecast": 442.25,
+    "extra_abs_error": 301.62
+   },
+   {
+    "date": "2011-10-28",
+    "location": "UK",
+    "item": "22197",
+    "units": 2065,
+    "promo": 0,
+    "model_forecast": 56.04,
+    "baseline_forecast": 324.5,
+    "extra_abs_error": 268.46
+   },
+   {
+    "date": "2011-09-21",
+    "location": "UK",
+    "item": "85099B",
+    "units": 419,
+    "promo": 0,
+    "model_forecast": 77.88,
+    "baseline_forecast": 338.25,
+    "extra_abs_error": 260.37
+   },
+   {
+    "date": "2011-11-23",
+    "location": "UK",
+    "item": "22197",
+    "units": 397,
+    "promo": 0,
+    "model_forecast": 153.67,
+    "baseline_forecast": 411.5,
+    "extra_abs_error": 228.83
+   },
+   {
+    "date": "2011-11-18",
+    "location": "UK",
+    "item": "22197",
+    "units": 449,
+    "promo": 0,
+    "model_forecast": 99.01,
+    "baseline_forecast": 592.75,
+    "extra_abs_error": 206.24
+   },
+   {
+    "date": "2011-12-08",
+    "location": "UK",
+    "item": "22197",
+    "units": 3111,
+    "promo": 0,
+    "model_forecast": 122.32,
+    "baseline_forecast": 318.75,
+    "extra_abs_error": 196.43
+   },
+   {
+    "date": "2011-11-16",
+    "location": "UK",
+    "item": "22197",
+    "units": 352,
+    "promo": 0,
+    "model_forecast": 130.61,
+    "baseline_forecast": 385.25,
+    "extra_abs_error": 188.14
+   },
+   {
+    "date": "2011-12-02",
+    "location": "UK",
+    "item": "22197",
+    "units": 1369,
+    "promo": 0,
+    "model_forecast": 98.72,
+    "baseline_forecast": 267.75,
+    "extra_abs_error": 169.03
+   },
+   {
+    "date": "2011-09-21",
+    "location": "UK",
+    "item": "85099F",
+    "units": 210,
+    "promo": 0,
+    "model_forecast": 24.63,
+    "baseline_forecast": 235.25,
+    "extra_abs_error": 160.12
+   },
+   {
+    "date": "2011-09-30",
+    "location": "UK",
+    "item": "22197",
+    "units": 1085,
+    "promo": 0,
+    "model_forecast": 68.61,
+    "baseline_forecast": 225.0,
+    "extra_abs_error": 156.39
+   },
+   {
+    "date": "2011-12-01",
+    "location": "UK",
+    "item": "22197",
+    "units": 279,
+    "promo": 0,
+    "model_forecast": 99.58,
+    "baseline_forecast": 251.0,
+    "extra_abs_error": 151.42
+   },
+   {
+    "date": "2011-12-02",
+    "location": "UK",
+    "item": "84879",
+    "units": 504,
+    "promo": 0,
+    "model_forecast": 54.04,
+    "baseline_forecast": 203.0,
+    "extra_abs_error": 148.96
+   },
+   {
+    "date": "2011-11-14",
+    "location": "UK",
+    "item": "85099B",
+    "units": 640,
+    "promo": 0,
+    "model_forecast": 86.68,
+    "baseline_forecast": 234.25,
+    "extra_abs_error": 147.57
+   }
+  ]
+ },
+ "dataset": "real",
+ "target_label": "recorded sales (UCI Online Retail II)",
+ "selected_model": "ridge",
+ "selection_rule": "hyper-parameters: lowest mean CV WAPE within each model family; model family: lowest CV quantile loss (mean pinball at 10/50/75/90% over total units) among learned models; the test period is not used",
+ "cv_ranking": [
+  "ridge",
+  "poisson_glm",
+  "hist_gbm",
+  "lightgbm"
+ ],
+ "best_baseline_cv": "ewma_14",
+ "policy_baseline": "weekday_mean_4w",
+ "interval_level": 0.8,
+ "best_params": {
+  "ridge": {
+   "alpha": 233.22077112800457
+  },
+  "poisson_glm": {
+   "alpha": 0.0001880823048803303
+  },
+  "hist_gbm": {
+   "learning_rate": 0.0947218657477751,
+   "max_iter": 342,
+   "max_leaf_nodes": 61,
+   "min_samples_leaf": 23,
+   "l2_regularization": 0.2093825099533902
+  },
+  "lightgbm": {
+   "objective": "tweedie",
+   "learning_rate": 0.11034875006525086,
+   "n_estimators": 549,
+   "num_leaves": 39,
+   "min_child_samples": 62,
+   "subsample": 0.7706598015345033,
+   "colsample_bytree": 0.9512751437673121,
+   "reg_lambda": 0.17176649342632205,
+   "tweedie_variance_power": 1.561379788084234
+  }
+ },
+ "error_scale": {
+  "same_weekday_last_week": "sqrt",
+  "weekday_mean_4w": "linear",
+  "ewma_14": "linear",
+  "ridge": "linear",
+  "poisson_glm": "linear",
+  "hist_gbm": "linear",
+  "lightgbm": "linear"
+ },
+ "splits": {
+  "cv": [
+   {
+    "name": "cv_1",
+    "start": "2011-05-27",
+    "end": "2011-06-23"
+   },
+   {
+    "name": "cv_2",
+    "start": "2011-06-24",
+    "end": "2011-07-21"
+   },
+   {
+    "name": "cv_3",
+    "start": "2011-07-22",
+    "end": "2011-08-18"
+   },
+   {
+    "name": "cv_4",
+    "start": "2011-08-19",
+    "end": "2011-09-15"
+   }
+  ],
+  "test": [
+   {
+    "name": "test_1",
+    "start": "2011-09-16",
+    "end": "2011-10-13",
+    "calib_start": "2011-07-22"
+   },
+   {
+    "name": "test_2",
+    "start": "2011-10-14",
+    "end": "2011-11-10",
+    "calib_start": "2011-08-19"
+   },
+   {
+    "name": "test_3",
+    "start": "2011-11-11",
+    "end": "2011-12-08",
+    "calib_start": "2011-09-16"
+   }
+  ]
+ },
+ "data": {
+  "rows": 61992,
+  "series": 84,
+  "first_date": "2009-12-01",
+  "last_date": "2011-12-08",
+  "train_rows_before_test": 42840,
+  "test_rows_scored": 6048,
+  "closed_days_excluded_from_scoring": 1008
+ },
+ "n_search": 20,
+ "seed": 7,
+ "tracking_backend": "mlflow-file-store+jsonl",
+ "explainability": {
+  "method": "shap.TreeExplainer (mean |SHAP| on the model's log scale)",
+  "n_rows": 2000,
+  "top_features": [
+   {
+    "feature": "expanding_mean",
+    "importance": 0.6036
+   },
+   {
+    "feature": "item_code",
+    "importance": 0.279
+   },
+   {
+    "feature": "ewm_14",
+    "importance": 0.2689
+   },
+   {
+    "feature": "nonzero_share_28",
+    "importance": 0.1733
+   },
+   {
+    "feature": "is_weekend",
+    "importance": 0.1367
+   },
+   {
+    "feature": "dow",
+    "importance": 0.1325
+   },
+   {
+    "feature": "roll_mean_28",
+    "importance": 0.1245
+   },
+   {
+    "feature": "location_code",
+    "importance": 0.1174
+   },
+   {
+    "feature": "doy_sin",
+    "importance": 0.1116
+   },
+   {
+    "feature": "doy_cos",
+    "importance": 0.097
+   }
+  ]
+ },
+ "runtime_seconds": 1034.9
+}
