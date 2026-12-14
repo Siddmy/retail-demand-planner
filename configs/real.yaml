@@ -1,0 +1,13 @@
+name: real
+data_path: data/processed/real_daily.csv
+target_label: recorded sales (UCI Online Retail II)
+test_days: 84
+block_days: 28
+cv_folds: 4
+cv_fold_days: 28
+calib_days: 56
+n_search: 20
+seed: 7
+interval_level: 0.8
+policy_baseline: weekday_mean_4w
+cost_ratios: [[1, 1], [3, 1]]

@@ -1,0 +1,9 @@
+.git
+data/raw
+data/interim
+mlruns
+models
+docs
+tests
+__pycache__
+.pytest_cache

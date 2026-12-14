@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/interim/
+mlruns/
+mlflow.db
+models/
+*.joblib
+.DS_Store
+.ipynb_checkpoints/
+*.egg-info/
