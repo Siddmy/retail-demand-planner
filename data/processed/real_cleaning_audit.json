@@ -1,0 +1,230 @@
+{
+ "cleaning": {
+  "sheets": {
+   "Year 2009-2010": {
+    "first_date": "2009-12-01",
+    "last_date": "2010-12-09",
+    "rows": 525461
+   },
+   "Year 2010-2011": {
+    "first_date": "2010-12-01",
+    "last_date": "2011-12-09",
+    "rows": 541910
+   }
+  },
+  "sheet_overlap": {
+   "first_date": "2010-12-01",
+   "last_date": "2010-12-09",
+   "rows_per_sheet": {
+    "Year 2009-2010": 22523,
+    "Year 2010-2011": 22523
+   }
+  },
+  "raw_rows": 1067371,
+  "steps": [
+   {
+    "step": "missing_or_bad_date",
+    "rows_before": 1067371,
+    "rows_removed": 0,
+    "rows_after": 1067371
+   },
+   {
+    "step": "exact_duplicate_row",
+    "rows_before": 1067371,
+    "rows_removed": 34335,
+    "rows_after": 1033036
+   },
+   {
+    "step": "cancellation_invoice_C",
+    "rows_before": 1033036,
+    "rows_removed": 19104,
+    "rows_after": 1013932
+   },
+   {
+    "step": "non_positive_quantity",
+    "rows_before": 1013932,
+    "rows_removed": 3393,
+    "rows_after": 1010539
+   },
+   {
+    "step": "non_product_stock_code",
+    "rows_before": 1010539,
+    "rows_removed": 4759,
+    "rows_after": 1005780
+   },
+   {
+    "step": "non_positive_price",
+    "rows_before": 1005780,
+    "rows_removed": 2566,
+    "rows_after": 1003214
+   }
+  ],
+  "rows_kept": 1003214,
+  "units_kept": 11187774.0,
+  "kept_rows_with_missing_customer_id": 226637,
+  "missing_customer_id_treatment": "kept (units were sold; customer identity is not used by the forecast)",
+  "top_removed_non_product_codes": [
+   [
+    "POST",
+    1858
+   ],
+   [
+    "DOT",
+    1422
+   ],
+   [
+    "M",
+    858
+   ],
+   [
+    "C2",
+    270
+   ],
+   [
+    "ADJUST",
+    36
+   ],
+   [
+    "BANK CHARGES",
+    34
+   ],
+   [
+    "DCGS0058",
+    31
+   ],
+   [
+    "GIFT_0001_20",
+    29
+   ],
+   [
+    "GIFT_0001_30",
+    29
+   ],
+   [
+    "DCGSSGIRL",
+    24
+   ],
+   [
+    "DCGSSBOY",
+    22
+   ],
+   [
+    "PADS",
+    18
+   ],
+   [
+    "GIFT_0001_10",
+    16
+   ],
+   [
+    "DCGS0076",
+    14
+   ],
+   [
+    "DCGS0003",
+    13
+   ]
+  ],
+  "first_timestamp": "2009-12-01 07:45:00",
+  "last_timestamp": "2011-12-09 12:50:00",
+  "calendar_days": 739,
+  "days_without_any_kept_row": 135,
+  "days_without_rows_by_weekday": {
+   "Saturday": 104,
+   "Thursday": 3,
+   "Friday": 7,
+   "Sunday": 6,
+   "Monday": 11,
+   "Tuesday": 2,
+   "Wednesday": 2
+  },
+  "non_saturday_days_without_rows": [
+   "2009-12-24",
+   "2009-12-25",
+   "2009-12-27",
+   "2009-12-28",
+   "2009-12-29",
+   "2009-12-30",
+   "2009-12-31",
+   "2010-01-01",
+   "2010-01-03",
+   "2010-04-02",
+   "2010-04-04",
+   "2010-04-05",
+   "2010-05-03",
+   "2010-05-31",
+   "2010-08-30",
+   "2010-12-24",
+   "2010-12-26",
+   "2010-12-27",
+   "2010-12-28",
+   "2010-12-29",
+   "2010-12-30",
+   "2010-12-31",
+   "2011-01-02",
+   "2011-01-03",
+   "2011-04-22",
+   "2011-04-24",
+   "2011-04-25",
+   "2011-04-29",
+   "2011-05-02",
+   "2011-05-30",
+   "2011-08-29"
+  ],
+  "rows_on_last_day": 1611,
+  "median_rows_per_trading_day": 1489
+ },
+ "aggregation": {
+  "top_n_requested": 50,
+  "selection_rule": "distinct selling days on or before 2011-09-15, on sale within 14 days of the first date",
+  "items_kept": 50,
+  "series_kept": 84,
+  "series_dropped_below_min_selling_days": 16,
+  "min_selling_days": 60,
+  "first_date": "2009-12-01",
+  "last_date": "2011-12-08",
+  "dropped_partial_last_day": "2011-12-09",
+  "calendar_days": 738,
+  "closed_days": 135,
+  "closed_non_saturdays": [
+   "2009-12-24",
+   "2009-12-25",
+   "2009-12-27",
+   "2009-12-28",
+   "2009-12-29",
+   "2009-12-30",
+   "2009-12-31",
+   "2010-01-01",
+   "2010-01-03",
+   "2010-04-02",
+   "2010-04-04",
+   "2010-04-05",
+   "2010-05-03",
+   "2010-05-31",
+   "2010-08-30",
+   "2010-12-24",
+   "2010-12-26",
+   "2010-12-27",
+   "2010-12-28",
+   "2010-12-29",
+   "2010-12-30",
+   "2010-12-31",
+   "2011-01-02",
+   "2011-01-03",
+   "2011-04-22",
+   "2011-04-24",
+   "2011-04-25",
+   "2011-04-29",
+   "2011-05-02",
+   "2011-05-30",
+   "2011-08-29"
+  ],
+  "rows_written": 61992,
+  "zero_rows_filled": 29971,
+  "share_zero_rows_on_open_days": 0.3678235805101477
+ },
+ "rows_per_sheet": {
+  "Year 2009-2010": 525461,
+  "Year 2010-2011": 541910
+ }
+}
