@@ -1,0 +1,332 @@
+{
+ "synthetic": {
+  "series": 24,
+  "first_date": "2024-01-01",
+  "last_date": "2025-12-31",
+  "days": 731,
+  "open_series_days": 17544,
+  "total_units": 424416,
+  "zero_share_open_days": 0.059906520747834015,
+  "series_mean_min": 1.6155950752393982,
+  "series_mean_median": 16.881668946648425,
+  "series_mean_max": 82.13816689466485,
+  "median_variance_to_mean": 3.795616471490172,
+  "weekday_mean_units": {
+   "Monday": 21.077380952380953,
+   "Tuesday": 20.768650793650792,
+   "Wednesday": 21.395634920634922,
+   "Thursday": 23.453525641025642,
+   "Friday": 27.044070512820515,
+   "Saturday": 27.87940705128205,
+   "Sunday": 27.81169871794872
+  },
+  "mean_acf": {
+   "1": 0.2727711430546544,
+   "7": 0.24975119097059206,
+   "14": 0.23730590949173544
+  },
+  "share_units_in_top_1pct_series_days": 0.04590543240594134,
+  "max_units_one_series_day": 161,
+  "promo_day_share": 0.0927952576379389,
+  "median_promo_lift_by_item": {
+   "batteries_aa": 1.75,
+   "bread_loaf": 1.2983193277310925,
+   "coffee_250g": 1.7829380053908357,
+   "ice_cream_tub": 1.4978632478632479,
+   "milk_1l": 1.2417910447761193,
+   "sunscreen": 1.5555555555555554
+  },
+  "seasonality_peak_to_trough_by_item": {
+   "batteries_aa": 1.893970893970894,
+   "bread_loaf": 1.129314535731648,
+   "coffee_250g": 1.506479619115513,
+   "ice_cream_tub": 5.883318140382862,
+   "milk_1l": 1.1324253162065063,
+   "sunscreen": 13.689655172413794
+  },
+  "first_vs_second_year_mean_ratio_by_item": {
+   "batteries_aa": 0.9517449942373938,
+   "bread_loaf": 0.999449282090115,
+   "coffee_250g": 1.0680085091974414,
+   "ice_cream_tub": 1.053755031141163,
+   "milk_1l": 1.009589270120732,
+   "sunscreen": 1.0299799861884336
+  }
+ },
+ "real": {
+  "series": 84,
+  "first_date": "2009-12-01",
+  "last_date": "2011-12-08",
+  "days": 738,
+  "open_series_days": 50652,
+  "total_units": 1525942,
+  "zero_share_open_days": 0.3678235805101477,
+  "series_mean_min": 2.200663349917081,
+  "series_mean_median": 20.129353233830845,
+  "series_mean_max": 145.93366500829188,
+  "median_variance_to_mean": 98.20852090469418,
+  "weekday_mean_units": {
+   "Monday": 31.61081560283688,
+   "Tuesday": 35.62694597069597,
+   "Wednesday": 32.091002747252745,
+   "Thursday": 35.80513176144244,
+   "Friday": 28.846938775510203,
+   "Saturday": 7.4523809523809526,
+   "Sunday": 16.45971620971621
+  },
+  "mean_acf": {
+   "1": 0.03369622637566564,
+   "7": 0.02229096576837266,
+   "14": 0.025014425408061303
+  },
+  "share_units_in_top_1pct_series_days": 0.20288778996842607,
+  "max_units_one_series_day": 4314,
+  "saturdays_total": 105,
+  "saturdays_closed": 104,
+  "closed_days_in_file": 135,
+  "audit": {
+   "cleaning": {
+    "sheets": {
+     "Year 2009-2010": {
+      "first_date": "2009-12-01",
+      "last_date": "2010-12-09",
+      "rows": 525461
+     },
+     "Year 2010-2011": {
+      "first_date": "2010-12-01",
+      "last_date": "2011-12-09",
+      "rows": 541910
+     }
+    },
+    "sheet_overlap": {
+     "first_date": "2010-12-01",
+     "last_date": "2010-12-09",
+     "rows_per_sheet": {
+      "Year 2009-2010": 22523,
+      "Year 2010-2011": 22523
+     }
+    },
+    "raw_rows": 1067371,
+    "steps": [
+     {
+      "step": "missing_or_bad_date",
+      "rows_before": 1067371,
+      "rows_removed": 0,
+      "rows_after": 1067371
+     },
+     {
+      "step": "exact_duplicate_row",
+      "rows_before": 1067371,
+      "rows_removed": 34335,
+      "rows_after": 1033036
+     },
+     {
+      "step": "cancellation_invoice_C",
+      "rows_before": 1033036,
+      "rows_removed": 19104,
+      "rows_after": 1013932
+     },
+     {
+      "step": "non_positive_quantity",
+      "rows_before": 1013932,
+      "rows_removed": 3393,
+      "rows_after": 1010539
+     },
+     {
+      "step": "non_product_stock_code",
+      "rows_before": 1010539,
+      "rows_removed": 4759,
+      "rows_after": 1005780
+     },
+     {
+      "step": "non_positive_price",
+      "rows_before": 1005780,
+      "rows_removed": 2566,
+      "rows_after": 1003214
+     }
+    ],
+    "rows_kept": 1003214,
+    "units_kept": 11187774.0,
+    "kept_rows_with_missing_customer_id": 226637,
+    "missing_customer_id_treatment": "kept (units were sold; customer identity is not used by the forecast)",
+    "top_removed_non_product_codes": [
+     [
+      "POST",
+      1858
+     ],
+     [
+      "DOT",
+      1422
+     ],
+     [
+      "M",
+      858
+     ],
+     [
+      "C2",
+      270
+     ],
+     [
+      "ADJUST",
+      36
+     ],
+     [
+      "BANK CHARGES",
+      34
+     ],
+     [
+      "DCGS0058",
+      31
+     ],
+     [
+      "GIFT_0001_20",
+      29
+     ],
+     [
+      "GIFT_0001_30",
+      29
+     ],
+     [
+      "DCGSSGIRL",
+      24
+     ],
+     [
+      "DCGSSBOY",
+      22
+     ],
+     [
+      "PADS",
+      18
+     ],
+     [
+      "GIFT_0001_10",
+      16
+     ],
+     [
+      "DCGS0076",
+      14
+     ],
+     [
+      "DCGS0003",
+      13
+     ]
+    ],
+    "first_timestamp": "2009-12-01 07:45:00",
+    "last_timestamp": "2011-12-09 12:50:00",
+    "calendar_days": 739,
+    "days_without_any_kept_row": 135,
+    "days_without_rows_by_weekday": {
+     "Saturday": 104,
+     "Thursday": 3,
+     "Friday": 7,
+     "Sunday": 6,
+     "Monday": 11,
+     "Tuesday": 2,
+     "Wednesday": 2
+    },
+    "non_saturday_days_without_rows": [
+     "2009-12-24",
+     "2009-12-25",
+     "2009-12-27",
+     "2009-12-28",
+     "2009-12-29",
+     "2009-12-30",
+     "2009-12-31",
+     "2010-01-01",
+     "2010-01-03",
+     "2010-04-02",
+     "2010-04-04",
+     "2010-04-05",
+     "2010-05-03",
+     "2010-05-31",
+     "2010-08-30",
+     "2010-12-24",
+     "2010-12-26",
+     "2010-12-27",
+     "2010-12-28",
+     "2010-12-29",
+     "2010-12-30",
+     "2010-12-31",
+     "2011-01-02",
+     "2011-01-03",
+     "2011-04-22",
+     "2011-04-24",
+     "2011-04-25",
+     "2011-04-29",
+     "2011-05-02",
+     "2011-05-30",
+     "2011-08-29"
+    ],
+    "rows_on_last_day": 1611,
+    "median_rows_per_trading_day": 1489
+   },
+   "aggregation": {
+    "top_n_requested": 50,
+    "selection_rule": "distinct selling days on or before 2011-09-15, on sale within 14 days of the first date",
+    "items_kept": 50,
+    "series_kept": 84,
+    "series_dropped_below_min_selling_days": 16,
+    "min_selling_days": 60,
+    "first_date": "2009-12-01",
+    "last_date": "2011-12-08",
+    "dropped_partial_last_day": "2011-12-09",
+    "calendar_days": 738,
+    "closed_days": 135,
+    "closed_non_saturdays": [
+     "2009-12-24",
+     "2009-12-25",
+     "2009-12-27",
+     "2009-12-28",
+     "2009-12-29",
+     "2009-12-30",
+     "2009-12-31",
+     "2010-01-01",
+     "2010-01-03",
+     "2010-04-02",
+     "2010-04-04",
+     "2010-04-05",
+     "2010-05-03",
+     "2010-05-31",
+     "2010-08-30",
+     "2010-12-24",
+     "2010-12-26",
+     "2010-12-27",
+     "2010-12-28",
+     "2010-12-29",
+     "2010-12-30",
+     "2010-12-31",
+     "2011-01-02",
+     "2011-01-03",
+     "2011-04-22",
+     "2011-04-24",
+     "2011-04-25",
+     "2011-04-29",
+     "2011-05-02",
+     "2011-05-30",
+     "2011-08-29"
+    ],
+    "rows_written": 61992,
+    "zero_rows_filled": 29971,
+    "share_zero_rows_on_open_days": 0.3678235805101477
+   },
+   "rows_per_sheet": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+   }
+  },
+  "units_share_by_location": {
+   "REST": 0.1315934681658936,
+   "UK": 0.8684065318341064
+  },
+  "zero_share_by_location": {
+   "REST": 0.7483660130718954,
+   "UK": 0.1090547263681592
+  },
+  "series_by_location": {
+   "REST": 34,
+   "UK": 50
+  },
+  "median_ratio_max_day_to_median_day_uk": 36.553030303030305,
+  "nov_vs_rest_mean_ratio": 1.399869660740121
+ }
+}

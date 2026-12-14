@@ -1,0 +1,348 @@
+{
+ "base": "http://127.0.0.1:8011",
+ "relay": true,
+ "passed": 68,
+ "total": 68,
+ "checks": [
+  {
+   "check": "data set selector offers synthetic and real",
+   "ok": true,
+   "detail": "['synthetic', 'real']"
+  },
+  {
+   "check": "synthetic: banner says replay of held-out backtest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: five KPI tiles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: chart has a forecast line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: order quantity is a number",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "check": "synthetic: location selector changes the series",
+   "ok": true,
+   "detail": "FORECAST HISTORY \u2013 BATTERIES_AA @ S02_SUBURB"
+  },
+  {
+   "check": "synthetic: item selector changes the series",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: next/previous day buttons move the date",
+   "ok": true,
+   "detail": "2025-11-07 < 2025-11-08 < 2025-11-09"
+  },
+  {
+   "check": "synthetic: date cannot leave the held-out period",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: hover tooltip shows actual and forecast",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: clicking the chart selects that day",
+   "ok": true,
+   "detail": "2025-12-18"
+  },
+  {
+   "check": "synthetic: baseline line can be hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: baseline line can be shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: model selector switches the forecast (baseline model gives the baseline target)",
+   "ok": true,
+   "detail": "target 32"
+  },
+  {
+   "check": "synthetic: ratio button 1:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: ratio button 3:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: ratio button 9:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: stock target rises with the shortage cost",
+   "ok": true,
+   "detail": "{'1:1': 32, '3:1': 38, '9:1': 45}"
+  },
+  {
+   "check": "synthetic: 9:1 shows the 90% quantile",
+   "ok": true,
+   "detail": "90%"
+  },
+  {
+   "check": "synthetic: cost inputs set the target quantile (1:4 -> 20%)",
+   "ok": true,
+   "detail": "20%"
+  },
+  {
+   "check": "synthetic: order equals target when nothing is on hand",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: order is zero when on hand exceeds the target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: negative on-hand shows a validation message",
+   "ok": true,
+   "detail": "Input should be greater than or equal to 0"
+  },
+  {
+   "check": "synthetic: zero shortage cost shows a validation message",
+   "ok": true,
+   "detail": "Input should be greater than 0"
+  },
+  {
+   "check": "synthetic: recommendation recovers after fixing the inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: model comparison lists 7 models with one selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: every segment view has rows",
+   "ok": true,
+   "detail": "{'location': 4, 'item': 6, 'promo_flag': 2, 'weekday': 7, 'tier': 3}"
+  },
+  {
+   "check": "synthetic: cost simulation has 14 rows (7 forecasts x 2 ratios)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: cost table states costs are assumed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: failure cases list series and days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: clicking a failure case opens that series and day",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: backtest setup lists folds and tracking",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic: no tab overflows the page width",
+   "ok": true,
+   "detail": "{'segments': True, 'costs': True, 'failures': True, 'setup': True, 'models': True}"
+  },
+  {
+   "check": "real: banner says replay of held-out backtest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: five KPI tiles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: chart has a forecast line",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: order quantity is a number",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "check": "real: location selector changes the series",
+   "ok": true,
+   "detail": "FORECAST HISTORY \u2013 20685 DOORMAT RED RETROSPOT @ REST"
+  },
+  {
+   "check": "real: item selector changes the series",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: next/previous day buttons move the date",
+   "ok": true,
+   "detail": "2011-10-15 < 2011-10-16 < 2011-10-17"
+  },
+  {
+   "check": "real: date cannot leave the held-out period",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: hover tooltip shows actual and forecast",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: clicking the chart selects that day",
+   "ok": true,
+   "detail": "2011-11-25"
+  },
+  {
+   "check": "real: baseline line can be hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: baseline line can be shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: model selector switches the forecast (baseline model gives the baseline target)",
+   "ok": true,
+   "detail": "target 61"
+  },
+  {
+   "check": "real: ratio button 1:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: ratio button 3:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: ratio button 9:1 is highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: stock target rises with the shortage cost",
+   "ok": true,
+   "detail": "{'1:1': 18, '3:1': 49, '9:1': 128}"
+  },
+  {
+   "check": "real: 9:1 shows the 90% quantile",
+   "ok": true,
+   "detail": "90%"
+  },
+  {
+   "check": "real: cost inputs set the target quantile (1:4 -> 20%)",
+   "ok": true,
+   "detail": "20%"
+  },
+  {
+   "check": "real: order equals target when nothing is on hand",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: order is zero when on hand exceeds the target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: negative on-hand shows a validation message",
+   "ok": true,
+   "detail": "Input should be greater than or equal to 0"
+  },
+  {
+   "check": "real: zero shortage cost shows a validation message",
+   "ok": true,
+   "detail": "Input should be greater than 0"
+  },
+  {
+   "check": "real: recommendation recovers after fixing the inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: model comparison lists 7 models with one selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: every segment view has rows",
+   "ok": true,
+   "detail": "{'location': 2, 'item': 50, 'promo_flag': 1, 'weekday': 6, 'tier': 3}"
+  },
+  {
+   "check": "real: cost simulation has 14 rows (7 forecasts x 2 ratios)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: cost table states costs are assumed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: failure cases list series and days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: clicking a failure case opens that series and day",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: backtest setup lists folds and tracking",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "real: no tab overflows the page width",
+   "ok": true,
+   "detail": "{'segments': True, 'costs': True, 'failures': True, 'setup': True, 'models': True}"
+  },
+  {
+   "check": "interactive /docs page renders with locally served assets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "/docs 'Try it out' on /health returns status ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no JavaScript errors in the dashboard",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "passed": 59,
+ "total": 59,
+ "results": [
+  {
+   "check": "health",
+   "method": "GET",
+   "path": "/health",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "datasets",
+   "method": "GET",
+   "path": "/datasets",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "dashboard page",
+   "method": "GET",
+   "path": "/",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "interactive docs",
+   "method": "GET",
+   "path": "/docs",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "docs assets served locally",
+   "method": "GET",
+   "path": "/swagger-assets/swagger-ui-bundle.js",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "openapi schema",
+   "method": "GET",
+   "path": "/openapi.json",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "unknown dataset",
+   "method": "GET",
+   "path": "/stores-items?dataset=nope",
+   "expected": 404,
+   "status": 404,
+   "ok": true
+  },
+  {
+   "check": "synthetic: stores-items",
+   "method": "GET",
+   "path": "/stores-items?dataset=synthetic",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: history",
+   "method": "GET",
+   "path": "/history?dataset=synthetic&location=S01_Downtown&item=batteries_aa",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast GET",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&on_hand=5&shortage_cost=3&overstock_cost=1",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast POST",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: GET and POST forecast agree",
+   "ok": true
+  },
+  {
+   "check": "synthetic: order = max(target - on_hand, 0)",
+   "ok": true
+  },
+  {
+   "check": "synthetic: interval contains point forecast",
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model same_weekday_last_week",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=same_weekday_last_week",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model weekday_mean_4w",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=weekday_mean_4w",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model ewma_14",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=ewma_14",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model ridge",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=ridge",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model poisson_glm",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=poisson_glm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model hist_gbm",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=hist_gbm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: forecast with model lightgbm",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=lightgbm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: history covers the test period",
+   "ok": true
+  },
+  {
+   "check": "synthetic: metrics",
+   "method": "GET",
+   "path": "/metrics?dataset=synthetic",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "synthetic: metrics names a selected model",
+   "ok": true
+  },
+  {
+   "check": "synthetic: date before the test period",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2001-01-01",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "synthetic: malformed date",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=tomorrow",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "synthetic: negative on_hand",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&on_hand=-1",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "synthetic: zero shortage cost",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "synthetic: unknown model",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=batteries_aa&date=2025-11-20&model=prophet",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "synthetic: unknown location",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=Mars&item=batteries_aa&date=2025-11-20",
+   "expected": 404,
+   "status": 404,
+   "ok": true
+  },
+  {
+   "check": "synthetic: unknown item",
+   "method": "GET",
+   "path": "/forecast?dataset=synthetic&location=S01_Downtown&item=nope&date=2025-11-20",
+   "expected": 404,
+   "status": 404,
+   "ok": true
+  },
+  {
+   "check": "synthetic: missing field",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: stores-items",
+   "method": "GET",
+   "path": "/stores-items?dataset=real",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: history",
+   "method": "GET",
+   "path": "/history?dataset=real&location=REST&item=20685",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast GET",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&on_hand=5&shortage_cost=3&overstock_cost=1",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast POST",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: GET and POST forecast agree",
+   "ok": true
+  },
+  {
+   "check": "real: order = max(target - on_hand, 0)",
+   "ok": true
+  },
+  {
+   "check": "real: interval contains point forecast",
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model same_weekday_last_week",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=same_weekday_last_week",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model weekday_mean_4w",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=weekday_mean_4w",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model ewma_14",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=ewma_14",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model ridge",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=ridge",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model poisson_glm",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=poisson_glm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model hist_gbm",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=hist_gbm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: forecast with model lightgbm",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=lightgbm",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: history covers the test period",
+   "ok": true
+  },
+  {
+   "check": "real: metrics",
+   "method": "GET",
+   "path": "/metrics?dataset=real",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: metrics names a selected model",
+   "ok": true
+  },
+  {
+   "check": "real: date before the test period",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2001-01-01",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: malformed date",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=tomorrow",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: negative on_hand",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&on_hand=-1",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: zero shortage cost",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: unknown model",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-10-28&model=prophet",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: unknown location",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=Mars&item=20685&date=2011-10-28",
+   "expected": 404,
+   "status": 404,
+   "ok": true
+  },
+  {
+   "check": "real: unknown item",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=nope&date=2011-10-28",
+   "expected": 404,
+   "status": 404,
+   "ok": true
+  },
+  {
+   "check": "real: missing field",
+   "method": "POST",
+   "path": "/forecast",
+   "expected": 422,
+   "status": 422,
+   "ok": true
+  },
+  {
+   "check": "real: closed day",
+   "method": "GET",
+   "path": "/forecast?dataset=real&location=REST&item=20685&date=2011-09-17",
+   "expected": 200,
+   "status": 200,
+   "ok": true
+  },
+  {
+   "check": "real: closed day recommends no stock",
+   "ok": true
+  }
+ ]
+}
