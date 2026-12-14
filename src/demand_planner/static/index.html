@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Demand Planner</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#17202e;--muted:#5d6b7e;--line:#dfe5ec;--blue:#1f6feb;--band:#cfe1fb;--green:#1a7f4b;--red:#c0392b;--amber:#b7791f;--navy:#0f2540}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+header .sub{color:#b9c7da;font-size:12.5px}
+header .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+header a{color:#b9d4ff;text-decoration:none;font-size:13px}
+.banner{background:#fff7e0;border-bottom:1px solid #f0dca0;color:#5f4a0c;padding:8px 24px;font-size:13px}
+main{max-width:1380px;margin:0 auto;padding:18px 24px 40px;display:grid;grid-template-columns:310px 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:0 0 12px;font-weight:650}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+select,input[type=number],input[type=date]{width:100%;padding:7px 9px;border:1px solid #c9d2dd;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:end}
+.row>*{flex:1}
+button{font:inherit;border:1px solid #c9d2dd;background:#fff;border-radius:7px;padding:7px 10px;cursor:pointer;color:var(--ink)}
+button:hover{background:#eef3f9}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.side{display:flex;flex-direction:column;gap:18px}
+.content{display:flex;flex-direction:column;gap:18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:680;margin-top:2px}
+.kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.kpi .s{font-size:12px;color:var(--muted)}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rec>div{background:#f6f9fd;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.rec .big{grid-column:1/3;background:#eaf3ff;border-color:#bcd6fb}
+.rec .n{font-size:22px;font-weight:700}
+.rec .big .n{font-size:30px;color:var(--blue)}
+.rec .t{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.err{color:var(--red);font-size:12.5px;margin-top:8px;min-height:1em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:6px;align-items:center}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend label{display:inline;margin:0;font-weight:500}
+#chart{width:100%;height:340px;display:block;cursor:crosshair}
+#tip{position:fixed;pointer-events:none;background:#17202e;color:#fff;padding:7px 9px;border-radius:6px;font-size:12px;display:none;z-index:5;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc;position:sticky;top:0}
+tr.sel td{background:#eaf3ff;font-weight:600}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f1f6fd}
+.scroll{max-height:420px;overflow:auto}
+main>*{min-width:0}
+#panel{overflow-x:auto}
+#panel .wrap td{white-space:normal;vertical-align:top}
+#panel .wrap td:first-child{white-space:nowrap}
+.fail-grid table{font-size:12px}
+.fail-grid th,.fail-grid td{padding:6px 5px}
+.fail-grid .tag{margin-left:4px;padding:1px 5px}
+.fail-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px}
+@media(max-width:1100px){.fail-grid{grid-template-columns:minmax(0,1fr)}}
+.good{color:var(--green)}.bad{color:var(--red)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#e8eef6;color:#3d4b5f;margin-left:6px}
+.tag.sel{background:#d8e9ff;color:#134a9e}
+footer{max-width:1380px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+@media(max-width:980px){main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Retail Demand Planner</h1><div class="sub">Next-day forecast, calibrated interval and stock target per product and location</div></div>
+  <div class="right">
+    <label for="dataset" style="color:#b9c7da;margin:0">Data set</label>
+    <select id="dataset" style="width:auto"></select>
+    <a href="/docs">API docs</a>
+  </div>
+</header>
+<div class="banner" id="banner">Loading…</div>
+<main>
+  <div class="side">
+    <div class="card">
+      <h2>Series and day</h2>
+      <label for="location">Location</label><select id="location"></select>
+      <label for="item">Item</label><select id="item"></select>
+      <label for="date">Forecast date (held-out period)</label>
+      <div class="row"><button id="prev" style="flex:0 0 38px" title="Previous day" aria-label="Previous day">&#8249;</button><input type="date" id="date"><button id="next" style="flex:0 0 38px" title="Next day" aria-label="Next day">&#8250;</button></div>
+      <label for="model">Forecast model</label><select id="model"></select>
+    </div>
+    <div class="card">
+      <h2>Stock recommendation</h2>
+      <label for="onhand">Units on hand</label><input type="number" id="onhand" min="0" step="1" value="0">
+      <div class="row">
+        <div><label for="cu">Shortage cost / unit</label><input type="number" id="cu" min="0.01" step="0.5" value="3"></div>
+        <div><label for="co">Overstock cost / unit</label><input type="number" id="co" min="0.01" step="0.5" value="1"></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button data-ratio="1:1" class="ratio">1 : 1</button><button data-ratio="3:1" class="ratio on">3 : 1</button><button data-ratio="9:1" class="ratio">9 : 1</button></div>
+      <div class="rec">
+        <div class="big"><div class="t">Order quantity</div><div class="n" id="r-order">–</div></div>
+        <div><div class="t">Stock target</div><div class="n" id="r-target">–</div></div>
+        <div><div class="t">Target quantile</div><div class="n" id="r-tau">–</div></div>
+        <div><div class="t">Point forecast</div><div class="n" id="r-point">–</div></div>
+        <div><div class="t">80% interval</div><div class="n" id="r-int" style="font-size:17px;padding-top:5px">–</div></div>
+        <div><div class="t">Baseline target</div><div class="n" id="r-base">–</div></div>
+        <div><div class="t" id="r-act-label">Recorded that day</div><div class="n" id="r-act">–</div></div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="note" id="r-note"></div>
+      <div class="note">Costs are assumptions in abstract units. The target is the demand quantile Cu / (Cu + Co); order = target − on hand, never below zero. No carry-over, lead time or shelf life is modelled.</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h2 id="chart-title">Forecast history</h2>
+      <div class="legend">
+        <span><i style="background:#17202e"></i>Actual</span>
+        <span><i style="background:var(--blue)"></i>Forecast</span>
+        <span><i style="background:var(--band);height:10px"></i>80% interval</span>
+        <span id="lg-promo"><i style="background:#f3b340;height:8px;width:10px"></i>Promotion day</span>
+        <span id="lg-closed"><i style="background:#dfe4ea;height:12px;width:8px"></i>Closed day</span>
+        <label><input type="checkbox" id="showbase" checked> <i style="background:repeating-linear-gradient(90deg,#8a96a6 0 5px,transparent 5px 9px)"></i>Baseline</label>
+        <span style="margin-left:auto">Click the chart to pick a day</span>
+      </div>
+      <svg id="chart" role="img" aria-label="Actual units, forecast and interval over time"></svg>
+    </div>
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-tab="models" class="on">Model comparison</button>
+        <button data-tab="segments">Segment errors</button>
+        <button data-tab="costs">Cost simulation</button>
+        <button data-tab="failures">Failure cases</button>
+        <button data-tab="setup">Backtest setup</button>
+      </div>
+      <div id="panel"></div>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<div id="tip"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {dataset:null, meta:null, metrics:null, hist:null, tab:"models", segment:"location", fc:null};
+const fmt = (v,d=1) => v==null||Number.isNaN(v) ? "–" : Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (v,d=1) => v==null||Number.isNaN(v) ? "–" : (100*v).toFixed(d)+"%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path){
+  const r = await fetch(path);
+  const body = await r.json().catch(() => ({}));
+  if(!r.ok){ const d = body.detail; throw new Error(typeof d === "string" ? d : (d && d[0] && d[0].msg) || ("HTTP "+r.status)); }
+  return body;
+}
+function itemLabel(it){ return it.name ? it.item+" – "+it.name : it.item; }
+function fillSelect(sel, options, value){
+  sel.innerHTML = options.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+  if(value != null && options.some(o => o.value === value)) sel.value = value;
+}
+function addDays(iso, n){ const d = new Date(iso+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+
+async function init(){
+  const ds = await api("/datasets");
+  fillSelect($("dataset"), ds.map(d => ({value:d.dataset, label:d.dataset === "real" ? "Real benchmark (UCI Online Retail II)" : "Synthetic stores"})));
+  await loadDataset(ds[0].dataset);
+}
+async function loadDataset(name, pick){
+  state.dataset = name;
+  const [meta, metrics] = await Promise.all([api("/stores-items?dataset="+name), api("/metrics?dataset="+name)]);
+  state.meta = meta; state.metrics = metrics;
+  $("dataset").value = name;
+  const busiest = meta.locations.slice().sort((a,b) => meta.items_by_location[b].length - meta.items_by_location[a].length)[0];
+  fillSelect($("location"), meta.locations.map(l => ({value:l,label:l})), (pick && pick.location) || busiest);
+  fillItems(pick && pick.item);
+  fillSelect($("model"), meta.models.map(m => ({value:m,label:m + (m===meta.selected_model?"  (selected)":"")})), meta.selected_model);
+  $("date").min = meta.test_start; $("date").max = meta.test_end;
+  $("date").value = (pick && pick.date) || addDays(meta.test_start, 30);
+  const real = name === "real";
+  $("lg-promo").style.display = real ? "none" : ""; $("lg-closed").style.display = real ? "" : "none";
+  $("banner").innerHTML = `<b>Replay of a held-out backtest.</b> Every forecast for ${meta.test_start} to ${meta.test_end} was produced using only data before that day; this period was never used for tuning or model selection. ` +
+    (real ? "Target is <b>recorded sales</b> from past transactions: unmet demand during stockouts is not visible, so true demand may be higher. Sales here are dominated by rare bulk orders, so the point forecast is a typical-day (median-like) value well below the average; use the interval and the stock target." : "Synthetic data: sales equal demand in the simulator (no stockouts).");
+  $("r-act-label").textContent = real ? "Recorded sales that day" : "Actual demand that day";
+  $("footer").innerHTML = real ? "Real benchmark derived from: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D (CC BY 4.0). Daily aggregation and cleaning by this project." : "Synthetic data generated from a fixed seed; it describes no real business.";
+  renderKpis(); renderPanel();
+  await loadSeries();
+}
+function fillItems(value){
+  const items = state.meta.items_by_location[$("location").value] || [];
+  const keep = value || $("item").value;
+  fillSelect($("item"), items.map(i => ({value:i.item,label:itemLabel(i)})), keep);
+}
+async function loadSeries(){
+  const q = `dataset=${state.dataset}&location=${encodeURIComponent($("location").value)}&item=${encodeURIComponent($("item").value)}&model=${$("model").value}`;
+  try{ state.hist = await api("/history?"+q); }catch(e){ $("err").textContent = e.message; return; }
+  $("chart-title").textContent = `Forecast history – ${state.hist.item_name ? state.hist.item+" "+state.hist.item_name : state.hist.item} @ ${state.hist.location}`;
+  drawChart();
+  await loadForecast();
+}
+async function loadForecast(){
+  const cu = $("cu").value, co = $("co").value, oh = $("onhand").value === "" ? 0 : $("onhand").value;
+  const q = `dataset=${state.dataset}&location=${encodeURIComponent($("location").value)}&item=${encodeURIComponent($("item").value)}&date=${$("date").value}&on_hand=${oh}&shortage_cost=${cu}&overstock_cost=${co}&model=${$("model").value}`;
+  document.querySelectorAll(".ratio").forEach(b => { const [a,c] = b.dataset.ratio.split(":"); b.classList.toggle("on", Number(cu) === Number(a) && Number(co) === Number(c)); });
+  try{
+    const f = await api("/forecast?"+q);
+    state.fc = f; $("err").textContent = "";
+    $("r-order").textContent = fmt(f.order_quantity,0);
+    $("r-target").textContent = fmt(f.stock_target,0);
+    $("r-tau").textContent = pct(f.target_quantile,0);
+    $("r-point").textContent = fmt(f.point_forecast,1);
+    $("r-int").textContent = fmt(f.interval_low,0)+" – "+fmt(f.interval_high,0);
+    $("r-base").textContent = fmt(f.baseline_stock_target,0);
+    $("r-act").textContent = fmt(f.recorded_units,0);
+    $("r-note").textContent = f.note;
+  }catch(e){
+    state.fc = null; $("err").textContent = e.message;
+    ["r-order","r-target","r-tau","r-point","r-int","r-base","r-act"].forEach(i => $(i).textContent = "–"); $("r-note").textContent = "";
+  }
+  drawChart();
+}
+function renderKpis(){
+  const m = state.metrics, t = m.model_table, sel = t.find(r => r.model === m.selected_model), base = t.find(r => r.model === m.policy_baseline);
+  const cost = m.cost_simulation.find(c => c.model === m.selected_model && c.ratio === "3:1");
+  const gain = 100*(1 - sel.test_wape/base.test_wape);
+  const k = [
+    ["Selected model", esc(m.selected_model), "chosen on validation folds"],
+    ["Test WAPE", pct(sel.test_wape), `baseline ${pct(base.test_wape)} (${gain>=0?"−":"+"}${Math.abs(gain).toFixed(1)}% rel.)`],
+    ["Test quantile loss", sel.test_qloss.toFixed(4), `baseline ${base.test_qloss.toFixed(4)}; point bias ${(sel.test_bias>=0?"+":"")+pct(sel.test_bias)}`],
+    ["80% interval coverage", pct(sel.test_coverage), "nominal 80.0%"],
+    ["Simulated cost at 3:1", cost ? (cost.cost_vs_policy_baseline_pct>=0?"+":"")+cost.cost_vs_policy_baseline_pct.toFixed(1)+"%" : "–", "vs baseline policy, assumed costs"],
+  ];
+  $("kpis").innerHTML = k.map(x => `<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
+}
+function renderPanel(){
+  const m = state.metrics, p = $("panel");
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
+  if(state.tab === "models"){
+    p.innerHTML = `<div class="scroll"><table id="tbl-models"><thead><tr><th>Model</th><th>Type</th><th>CV WAPE</th><th>CV q-loss</th><th>Test WAPE</th><th>Test MAE</th><th>Test bias</th><th>Test q-loss</th><th>80% cov.</th><th>Width</th></tr></thead><tbody>` +
+      m.model_table.map(r => `<tr class="${r.model===m.selected_model?"sel":""}"><td>${esc(r.model)}${r.model===m.selected_model?'<span class="tag sel">selected</span>':""}${r.model===m.policy_baseline?'<span class="tag">policy baseline</span>':""}</td><td>${r.kind}</td><td>${pct(r.cv_wape)}</td><td>${r.cv_qloss.toFixed(4)}</td><td>${pct(r.test_wape)}</td><td>${fmt(r.test_mae,2)}</td><td>${(r.test_bias>=0?"+":"")+pct(r.test_bias)}</td><td>${r.test_qloss.toFixed(4)}</td><td>${pct(r.test_coverage)}</td><td>${fmt(r.test_interval_width,1)}</td></tr>`).join("") +
+      `</tbody></table></div><div class="note">CV columns = mean over ${m.splits.cv.length} expanding validation folds (used for tuning and selection). q-loss = mean pinball loss at the 10/50/75/90% quantiles over total units; it scores the quantiles that drive stock targets and decides which model family is selected. Test = ${m.data.test_rows_scored.toLocaleString()} series-days in the frozen period, refit at ${m.splits.test.length} forecast origins with frozen hyper-parameters.</div>`;
+  } else if(state.tab === "segments"){
+    const segs = Object.keys(m.segments);
+    const names = {location:"Location", item:"Item", promo_flag:"Promotion", weekday:"Weekday", tier:"Volume tier"};
+    const rows = m.segments[state.segment];
+    p.innerHTML = `<div class="tabs" id="segtabs">${segs.map(s => `<button data-seg="${s}" class="${s===state.segment?"on":""}">${names[s]||s}</button>`).join("")}</div>` +
+      `<div class="scroll"><table id="tbl-segments"><thead><tr><th>${names[state.segment]}</th><th>Series-days</th><th>Mean units</th><th>Model WAPE</th><th>Baseline WAPE</th><th>Model vs baseline</th><th>Bias</th><th>80% coverage</th></tr></thead><tbody>` +
+      rows.map(r => { const d = r.wape - r.baseline_wape; return `<tr><td>${esc(r.value)}</td><td>${r.n.toLocaleString()}</td><td>${fmt(r.mean_units,1)}</td><td>${pct(r.wape)}</td><td>${pct(r.baseline_wape)}</td><td class="${d<=0?"good":"bad"}">${d<=0?"better":"worse"} ${Math.abs(100*d).toFixed(1)} pts</td><td>${(r.bias>=0?"+":"")+pct(r.bias)}</td><td>${pct(r.coverage)}</td></tr>`; }).join("") +
+      `</tbody></table></div><div class="note">Model = ${esc(m.selected_model)}, baseline = ${esc(m.policy_baseline)}, frozen test period only. Volume tiers are thirds of series ranked by mean units before the test period.</div>`;
+    document.querySelectorAll("#segtabs button").forEach(b => b.onclick = () => { state.segment = b.dataset.seg; renderPanel(); });
+  } else if(state.tab === "costs"){
+    p.innerHTML = `<div class="scroll"><table id="tbl-costs"><thead><tr><th>Policy forecast</th><th>Ratio</th><th>Quantile</th><th>Total cost</th><th>vs baseline</th><th>Fill rate</th><th>Stockout days</th><th>Short units</th><th>Leftover</th></tr></thead><tbody>` +
+      m.cost_simulation.map(c => `<tr class="${c.model===m.selected_model?"sel":""}"><td>${esc(c.model)}</td><td>${c.ratio}</td><td>${pct(c.target_quantile,0)}</td><td>${fmt(c.total_cost,0)}</td><td class="${c.cost_vs_policy_baseline_pct<=0?"good":"bad"}">${(c.cost_vs_policy_baseline_pct>=0?"+":"")+c.cost_vs_policy_baseline_pct.toFixed(1)}%</td><td>${pct(c.fill_rate)}</td><td>${pct(c.stockout_day_rate)}</td><td>${fmt(c.shortage_units,0)}</td><td>${fmt(c.overstock_units,0)}</td></tr>`).join("") +
+      `</tbody></table></div><div class="note"><b>Simulation with assumed costs, not business savings.</b> Each day is independent: stock target = calibrated demand quantile Cu/(Cu+Co) from each forecast; cost = Cu × units short + Co × units left over. No carry-over stock, lead time or shelf life. Baseline policy = ${esc(m.policy_baseline)} with its own calibrated quantiles.</div>`;
+  } else if(state.tab === "failures"){
+    const f = m.failure_cases, list = f.series.length ? f.series : f.closest_series;
+    p.innerHTML = `<div class="note" style="margin:0 0 10px">The selected model has a higher WAPE than the baseline on <b>${f.n_series_model_loses} of ${f.n_series}</b> series, and a larger absolute error on <b>${pct(f.share_days_model_loses)}</b> of series-days in the test period. Click a row to open it in the chart.</div>` +
+      `<div class="fail-grid"><div><b>${f.series.length ? "Series where the model loses" : "No losing series; smallest model advantage"}</b><div class="scroll"><table id="tbl-fail-series"><thead><tr><th>Location</th><th>Item</th><th>Model</th><th>Base</th><th>Gap</th></tr></thead><tbody>` +
+      list.map(s => `<tr class="click" data-loc="${esc(s.location)}" data-item="${esc(s.item)}"><td>${esc(s.location)}</td><td>${esc(s.item)}</td><td>${pct(s.model_wape)}</td><td>${pct(s.baseline_wape)}</td><td class="${s.gap>0?"bad":"good"}">${(s.gap>0?"+":"")+(100*s.gap).toFixed(1)} pts</td></tr>`).join("") +
+      `</tbody></table></div></div><div><b>Days with the largest extra error vs baseline</b><div class="scroll"><table id="tbl-fail-days"><thead><tr><th>Date</th><th>Location</th><th>Item</th><th>Units</th><th>Model</th><th>Base</th><th>Extra err.</th></tr></thead><tbody>` +
+      f.days.map(d => `<tr class="click" data-loc="${esc(d.location)}" data-item="${esc(d.item)}" data-date="${d.date}"><td>${d.date}${d.promo?'<span class="tag">promo</span>':""}</td><td>${esc(d.location)}</td><td>${esc(d.item)}</td><td>${d.units}</td><td>${fmt(d.model_forecast,1)}</td><td>${fmt(d.baseline_forecast,1)}</td><td class="bad">+${fmt(d.extra_abs_error,1)}</td></tr>`).join("") +
+      `</tbody></table></div></div></div>`;
+    p.querySelectorAll("tr.click").forEach(tr => tr.onclick = async () => {
+      $("location").value = tr.dataset.loc; fillItems(tr.dataset.item);
+      $("model").value = state.metrics.selected_model;
+      if(tr.dataset.date) $("date").value = tr.dataset.date;
+      await loadSeries(); window.scrollTo({top:0,behavior:"smooth"});
+    });
+  } else {
+    const s = m.splits, e = m.explainability;
+    p.innerHTML = `<table id="tbl-setup" class="wrap"><tbody>
+      <tr><td>Target</td><td style="text-align:left">${esc(m.target_label)}</td></tr>
+      <tr><td>Data</td><td style="text-align:left">${m.data.series} series, ${m.data.first_date} to ${m.data.last_date}, ${m.data.rows.toLocaleString()} series-days</td></tr>
+      <tr><td>Validation folds (tuning + selection)</td><td style="text-align:left">${s.cv.map(f => f.start+" → "+f.end).join(" · ")}</td></tr>
+      <tr><td>Frozen test blocks (forecast origins)</td><td style="text-align:left">${s.test.map(f => f.start+" → "+f.end).join(" · ")}</td></tr>
+      <tr><td>Interval calibration</td><td style="text-align:left">scaled residuals from the 56 days before each block, forecast by a model trained before that window</td></tr>
+      <tr><td>Random search</td><td style="text-align:left">${m.n_search} configurations each for hist_gbm and lightgbm, 8 each for the linear models; seed ${m.seed}</td></tr>
+      <tr><td>Selection rule</td><td style="text-align:left">${esc(m.selection_rule)}</td></tr>
+      <tr><td>Experiment tracking</td><td style="text-align:left">${esc(m.tracking_backend)}</td></tr>
+      <tr><td>Top drivers (${e ? esc(e.method) : "not computed"})</td><td style="text-align:left">${e ? e.top_features.slice(0,6).map(t => esc(t.feature)+" ("+t.importance.toFixed(3)+")").join(", ") : "–"}</td></tr>
+    </tbody></table>`;
+  }
+}
+function drawChart(){
+  const svg = $("chart"), h = state.hist; if(!h) return;
+  const W = svg.clientWidth || 900, H = 340, m = {l:48,r:14,t:10,b:28}, rows = h.rows, n = rows.length;
+  const showBase = $("showbase").checked;
+  let ymax = 1;
+  rows.forEach(r => { ymax = Math.max(ymax, r.units, r.high||0, r.forecast||0, showBase ? (r.baseline||0) : 0); });
+  ymax *= 1.06;
+  const x = i => m.l + (W-m.l-m.r) * (n>1 ? i/(n-1) : 0), y = v => H-m.b - (H-m.t-m.b) * v/ymax;
+  const path = (key) => { let d = "", pen = false; rows.forEach((r,i) => { const v = r[key]; if(v==null){pen=false;return;} d += (pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1); pen = true; }); return d; };
+  let band = "", up = [], dn = [];
+  rows.forEach((r,i) => { if(r.high!=null){ up.push(x(i).toFixed(1)+" "+y(r.high).toFixed(1)); dn.unshift(x(i).toFixed(1)+" "+y(r.low).toFixed(1)); } });
+  if(up.length) band = "M"+up.join("L")+"L"+dn.join("L")+"Z";
+  const step = Math.pow(10, Math.floor(Math.log10(ymax))), tick = ymax/step > 5 ? step*2 : ymax/step > 2 ? step : step/2;
+  let g = "";
+  for(let v = 0; v <= ymax; v += tick) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e7ecf2"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#5d6b7e">${v.toLocaleString()}</text>`;
+  const every = Math.ceil(n/9);
+  rows.forEach((r,i) => { if(i % every === 0) g += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5d6b7e">${r.date.slice(5)}</text>`; });
+  let promo = "";
+  const bw = Math.max(2, (W-m.l-m.r)/n);
+  rows.forEach((r,i) => { if(r.promo) promo += `<rect x="${x(i)-bw/2}" y="${H-m.b-6}" width="${bw}" height="6" fill="#f3b340"/>`; if(r.closed) promo += `<rect x="${x(i)-bw/2}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="#e6eaef"/>`; });
+  const ti = rows.findIndex(r => r.date >= h.test_start);
+  const split = ti > 0 ? `<line x1="${x(ti)-bw/2}" x2="${x(ti)-bw/2}" y1="${m.t}" y2="${H-m.b}" stroke="#b7791f" stroke-dasharray="4 3"/><text x="${x(ti)-bw/2+5}" y="${m.t+11}" font-size="11" fill="#b7791f">held-out test period starts</text>` : "";
+  const si = rows.findIndex(r => r.date === $("date").value);
+  const mark = si >= 0 ? `<line x1="${x(si)}" x2="${x(si)}" y1="${m.t}" y2="${H-m.b}" stroke="#c0392b" stroke-width="1.5"/><circle cx="${x(si)}" cy="${y(rows[si].units)}" r="4" fill="#c0392b"/>` : "";
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g + promo + (band ? `<path d="${band}" fill="#cfe1fb" opacity=".75"/>` : "") + split +
+    (showBase ? `<path id="line-base" d="${path("baseline")}" fill="none" stroke="#8a96a6" stroke-width="1.3" stroke-dasharray="5 4"/>` : "") +
+    `<path d="${path("units")}" fill="none" stroke="#17202e" stroke-width="1.5"/><path id="line-fc" d="${path("forecast")}" fill="none" stroke="#1f6feb" stroke-width="2"/>` + mark;
+  svg._geom = {W, m, n};
+}
+function chartIndex(ev){
+  const svg = $("chart"), g = svg._geom; if(!g) return -1;
+  const box = svg.getBoundingClientRect(), px = (ev.clientX - box.left) * g.W / box.width;
+  return Math.max(0, Math.min(g.n-1, Math.round((px - g.m.l) / (g.W - g.m.l - g.m.r) * (g.n-1))));
+}
+$("chart").addEventListener("mousemove", ev => {
+  const i = chartIndex(ev); if(i < 0) return; const r = state.hist.rows[i], tip = $("tip");
+  tip.innerHTML = `<b>${r.date}</b>${r.promo?" · promo":""}${r.closed?" · closed":""}<br>actual ${r.units}` + (r.forecast!=null ? `<br>forecast ${fmt(r.forecast,1)} (${fmt(r.low,0)}–${fmt(r.high,0)})<br>baseline ${fmt(r.baseline,1)}` : "");
+  tip.style.display = "block"; tip.style.left = Math.min(ev.clientX+14, window.innerWidth-220)+"px"; tip.style.top = (ev.clientY+14)+"px";
+});
+$("chart").addEventListener("mouseleave", () => $("tip").style.display = "none");
+$("chart").addEventListener("click", ev => {
+  const i = chartIndex(ev); if(i < 0) return; const d = state.hist.rows[i].date;
+  if(d >= state.meta.test_start){ $("date").value = d; loadForecast(); }
+});
+$("dataset").onchange = e => loadDataset(e.target.value);
+$("location").onchange = () => { fillItems(); loadSeries(); };
+$("item").onchange = loadSeries;
+$("model").onchange = loadSeries;
+$("date").onchange = loadForecast;
+$("showbase").onchange = drawChart;
+["onhand","cu","co"].forEach(id => $(id).addEventListener("input", loadForecast));
+$("prev").onclick = () => { const d = addDays($("date").value, -1); if(d >= state.meta.test_start){ $("date").value = d; loadForecast(); } };
+$("next").onclick = () => { const d = addDays($("date").value, 1); if(d <= state.meta.test_end){ $("date").value = d; loadForecast(); } };
+document.querySelectorAll(".ratio").forEach(b => b.onclick = () => { const [a,c] = b.dataset.ratio.split(":"); $("cu").value = a; $("co").value = c; loadForecast(); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; renderPanel(); });
+window.addEventListener("resize", drawChart);
+init().catch(e => { $("banner").textContent = "Could not load data: " + e.message + ". Run the pipeline first (make train)."; });
+</script>
+</body>
+</html>
