@@ -11,10 +11,10 @@ What has been checked by actually running it, and what has not.
 - **API:** `make check-api` called every endpoint of a running server, including the 404 and 422 cases (`docs/api_check.json`).
 - **Dashboard:** a Playwright script clicked through every control on the running app and took the screenshots in `docs/screenshots/` (`docs/screenshots/ui_check.json`).
 - **No leakage:** tests check that features and calibration use past data only.
+- **GitHub Actions:** the test workflow passed on GitHub (Ubuntu, Python 3.12) on the first push; it runs on every push and pull request.
 
 ## Not verified
 
 - **Docker:** `Dockerfile` and `docker-compose.yml` have never been built or run.
-- **GitHub Actions:** the workflow has not yet run on GitHub.
 - **macOS:** the quickstart was run on Linux only.
 - **Other platforms:** results were not compared across operating systems or thread counts.

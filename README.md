@@ -1,5 +1,13 @@
 # Retail Demand Planner
 
+[![tests](https://github.com/Siddmy/retail-demand-planner/actions/workflows/tests.yml/badge.svg)](https://github.com/Siddmy/retail-demand-planner/actions/workflows/tests.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![LightGBM](https://img.shields.io/badge/LightGBM-2C7BB6)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?logo=mlflow&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Next-day demand forecasts turned into stock decisions: a point forecast, a calibrated 80% interval and a recommended stock target for every product and location.**
 
 ![Planner dashboard: forecast history and stock recommendation](docs/screenshots/1_synthetic_01_overview.png)
@@ -25,6 +33,11 @@ The project forecasts demand *quantiles* and applies the newsvendor rule: stock 
 - **Two separate data sets.** A seeded synthetic simulator (4 stores x 6 items, two years, promotions, seasonality) and a real benchmark: daily recorded sales of the 50 most frequently sold stock codes in UCI *Online Retail II* (Dec 2009 to Dec 2011).
 
 ## Key results (frozen 84-day test period)
+
+Two data sets are evaluated and reported separately. They are never mixed.
+
+- **Synthetic stores (simulated data, 24 product-location series).** A controlled check that the method works when the true demand is known. Use these numbers to judge the pipeline.
+- **Real benchmark (UCI Online Retail II, 84 series).** Real recorded sales of a UK online retailer. Use these numbers to judge how hard the real problem is; the result is weak and is reported as such.
 
 The block below is written by `python scripts/make_report.py` from `artifacts/*/metrics.json`. Baseline = mean of the same weekday over the last 4 weeks. The test period was never used for tuning or model selection.
 
@@ -61,7 +74,7 @@ The block below is written by `python scripts/make_report.py` from `artifacts/*/
 
 How to read this:
 
-- **Synthetic.** The learned models clearly beat the rule baselines and are close to the simulator's noise floor (WAPE 22.8%, see [docs/RESULTS.md](docs/RESULTS.md)).
+- **Synthetic data.** The learned models clearly beat the rule baselines and are close to the simulator's noise floor (WAPE 22.8%, see [docs/RESULTS.md](docs/RESULTS.md)).
 - **Real data is a weak result, and the project says so.** Daily item-level sales of this wholesaler are dominated by irregular bulk orders, so every method has a large error. Ridge has the lowest WAPE, but with a -55.6% bias, and a simple 14-day EWMA matches it on quantile loss (0.3338 vs 0.3335). WAPE and bias have to be read together.
 - **Costs are simulated.** They use assumed unit costs and a single-day model. They compare policies; they are not business savings.
 
@@ -75,26 +88,11 @@ How to read this:
 | Experiment tracking | MLflow (local file store) plus a committed JSONL run log |
 | API and dashboard | FastAPI, Pydantic, Uvicorn, single-page HTML dashboard with inline SVG |
 | Testing | pytest, httpx, Playwright (UI checks and screenshots) |
-| Packaging and CI | Makefile, Dockerfile and docker-compose (untested), GitHub Actions workflow (not yet run) |
+| Packaging and CI | Makefile, Dockerfile and docker-compose (untested), GitHub Actions (tests run on every push) |
 
 ## Architecture
 
 ![Architecture](docs/figures/architecture_local.png)
-
-```mermaid
-flowchart LR
-    S[Synthetic simulator] --> D[(Daily units<br/>date, location, item)]
-    U[UCI Online Retail II<br/>download + cleaning audit] --> D
-    D --> F[Past-only features]
-    F --> T[Time-aware CV tuning<br/>baselines + 4 learned models]
-    T --> E[Frozen test backtest<br/>3 forecast origins]
-    E --> Q[Calibrated quantiles]
-    Q --> P[Newsvendor stock target<br/>+ cost simulation]
-    P --> A[(Artifacts<br/>metrics, predictions, calibration)]
-    A --> API[FastAPI service]
-    API --> UI[Dashboard]
-    T -.-> M[MLflow file store + JSONL log]
-```
 
 A proposed (not deployed) production design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -103,7 +101,7 @@ A proposed (not deployed) production design is in [docs/ARCHITECTURE.md](docs/AR
 ```
 README.md, LICENSE, Makefile, requirements.txt, requirements-dev.txt
 Dockerfile, docker-compose.yml   container setup (untested)
-.github/workflows/tests.yml      CI workflow (not yet run on GitHub)
+.github/workflows/tests.yml      CI workflow (pytest on every push)
 configs/                 one YAML per data set (kept fully separate)
 data/PROVENANCE.md       download URL, date, size, SHA256, licence, citation
 data/processed/          small derived daily files
@@ -116,7 +114,9 @@ tests/                   pytest suite (no network needed)
 docs/                    reports, figures, screenshots
 ```
 
-## Quickstart (macOS, Python 3.12)
+## Installation and quickstart (Python 3.12)
+
+Tested on Linux and in GitHub Actions (Ubuntu). The same commands should work on macOS, which has not been tested.
 
 ```bash
 python3.12 -m venv .venv
@@ -205,7 +205,7 @@ returns the same body. Invalid input gives a clear 4xx error, for example `on_ha
 
 - `make test` runs the pytest suite: 98 tests, including leakage tests on the features and the backtest.
 - `make check-api` calls every endpoint of a running server.
-- `.github/workflows/tests.yml` is included but has **not yet been run on GitHub**.
+- `.github/workflows/tests.yml` runs the test suite on GitHub Actions for every push and pull request; the badge at the top shows the latest run.
 - `Dockerfile` and `docker-compose.yml` are included but **untested**; they have never been built or run.
 
 What was verified by execution and what was not: [docs/VERIFICATION.md](docs/VERIFICATION.md).

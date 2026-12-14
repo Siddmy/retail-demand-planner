@@ -50,4 +50,4 @@ LIMITATIONS_AND_FUTURE.md.
 - The API loads prediction files into memory at start-up, which is fine for
   this size but not for thousands of series.
 - Results across thread counts or operating systems have not been compared.
-- Docker and the CI workflow are untested.
+- Docker is untested. The CI workflow runs the test suite on GitHub Actions.

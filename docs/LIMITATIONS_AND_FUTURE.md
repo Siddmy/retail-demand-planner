@@ -6,10 +6,9 @@
 - Cost comparisons are simulations with assumed unit costs. They compare two
   policies under the same assumptions; they are not business savings.
 - The Dockerfile and docker-compose.yml are **untested**: the image has not
-  been built or run yet. The GitHub Actions workflow has **not yet been run
-  on GitHub**.
-- The quickstart is written for macOS, but all results were produced on
-  Linux with Python 3.12. It has not been run on macOS.
+  been built or run yet.
+- All results were produced on Linux with Python 3.12, and the test suite
+  also runs on GitHub Actions (Ubuntu). It has not been run on macOS.
 
 ## Data
 
@@ -97,4 +96,4 @@
 5. Intermittent-demand baselines for the sparse series.
 6. A true scoring path: load the registered model and features for tomorrow.
 7. Price and promotion features for real data where they exist.
-8. Run the Docker image and the CI workflow, and add a scheduled retraining job.
+8. Build and run the Docker image, and add a scheduled retraining job.

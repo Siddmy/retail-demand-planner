@@ -1,4 +1,4 @@
-# Not yet run on GitHub: this workflow has only been checked for YAML validity locally.
+# Runs the pytest suite on every push to main and on pull requests.
 name: tests
 
 on:
